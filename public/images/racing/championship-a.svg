@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <filter id="grain-ca" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/>
+  </filter>
+  <radialGradient id="vignette-ca" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.75"/>
+  </radialGradient>
+  <filter id="blurx-ca"><feGaussianBlur stdDeviation="14 0"/></filter>
+  <filter id="soft-ca"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<linearGradient id="asphalt-ca" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2d2a28"/><stop offset="1" stop-color="#17181b"/>
+</linearGradient>
+<rect width="1600" height="1000" fill="url(#asphalt-ca)"/>
+<ellipse cx="1120" cy="50" rx="800" ry="250" fill="#ff7a3d" fill-opacity="0.16" filter="url(#soft-ca)"/>
+<path d="M 740.3 196.4 L 740.3 200.6 L 776.7 200.6 L 776.7 196.4" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.4"/><path d="M 822.5 237 L 822.5 242.4 L 869.5 242.4 L 869.5 237" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.8"/><path d="M 729.3 292.4 L 729.3 299.5 L 790.8 299.5 L 790.8 292.4" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="2.4"/><path d="M 867.8 360.1 L 867.8 369.3 L 947 369.3 L 947 360.1" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="3"/><path d="M 712.6 439 L 712.6 450.5 L 812.4 450.5 L 812.4 439" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="3.8"/><path d="M 929.6 527.9 L 929.6 542.1 L 1052.6 542.1 L 1052.6 527.9" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="4.7"/><path d="M 691.2 626.3 L 691.2 643.4 L 839.9 643.4 L 839.9 626.3" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="5.7"/><path d="M 1005.2 733.4 L 1005.2 753.8 L 1182 753.8 L 1182 733.4" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="6.8"/><path d="M 665.7 848.9 L 665.7 872.8 L 872.6 872.8 L 872.6 848.9" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="8"/>
+<path d="M 80 1000 L 512 180" stroke="#e9e6df" stroke-width="18" stroke-opacity="0.9"/>
+<path d="M 80 1000 L 512 180" stroke="#E3161B" stroke-width="18" stroke-dasharray="60 60"/>
+
+<rect width="1600" height="1000" fill="url(#vignette-ca)"/>
+<rect width="1600" height="1000" filter="url(#grain-ca)"/>
+<text x="48" y="960" font-family="ui-monospace, Menlo, monospace" font-size="17.6" letter-spacing="3" fill="#fff" fill-opacity="0.42">PLACEHOLDER · racing/championship-a · 1600×1000</text></svg>

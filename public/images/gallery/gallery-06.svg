@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1250" width="2000" height="1250" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <filter id="grain-g6" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/>
+  </filter>
+  <radialGradient id="vignette-g6" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.75"/>
+  </radialGradient>
+  <filter id="blurx-g6"><feGaussianBlur stdDeviation="14 0"/></filter>
+  <filter id="soft-g6"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<linearGradient id="asphalt-g6" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#2d2a28"/><stop offset="1" stop-color="#17181b"/>
+</linearGradient>
+<rect width="2000" height="1250" fill="url(#asphalt-g6)"/>
+<ellipse cx="1400" cy="62.5" rx="1000" ry="312.5" fill="#ff7a3d" fill-opacity="0.16" filter="url(#soft-g6)"/>
+<path d="M 925.4 246.5 L 925.4 250.7 L 970.9 250.7 L 970.9 246.5" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.4"/><path d="M 1028.1 297.6 L 1028.1 303 L 1086.9 303 L 1086.9 297.6" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="1.8"/><path d="M 911.7 367.2 L 911.7 374.3 L 988.6 374.3 L 988.6 367.2" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="2.4"/><path d="M 1084.8 452.5 L 1084.8 461.6 L 1183.8 461.6 L 1183.8 452.5" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="3"/><path d="M 890.7 551.6 L 890.7 563.1 L 1015.5 563.1 L 1015.5 551.6" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="3.8"/><path d="M 1162 663.5 L 1162 677.7 L 1315.8 677.7 L 1315.8 663.5" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="4.7"/><path d="M 864 787.1 L 864 804.3 L 1049.9 804.3 L 1049.9 787.1" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="5.7"/><path d="M 1256.5 921.9 L 1256.5 942.2 L 1477.5 942.2 L 1477.5 921.9" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="6.8"/><path d="M 832.1 1067.1 L 832.1 1091 L 1090.8 1091 L 1090.8 1067.1" fill="none" stroke="#fff" stroke-opacity="0.75" stroke-width="8"/>
+<path d="M 100 1250 L 640 225" stroke="#e9e6df" stroke-width="18" stroke-opacity="0.9"/>
+<path d="M 100 1250 L 640 225" stroke="#E3161B" stroke-width="18" stroke-dasharray="60 60"/>
+
+<rect width="2000" height="1250" fill="url(#vignette-g6)"/>
+<rect width="2000" height="1250" filter="url(#grain-g6)"/>
+<text x="60" y="1200" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="3" fill="#fff" fill-opacity="0.42">PLACEHOLDER · gallery/gallery-06 · 2000×1250</text></svg>

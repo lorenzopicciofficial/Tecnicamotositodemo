@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1350" width="2400" height="1350" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <filter id="grain-hero" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/>
+  </filter>
+  <radialGradient id="vignette-hero" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.75"/>
+  </radialGradient>
+  <filter id="blurx-hero"><feGaussianBlur stdDeviation="14 0"/></filter>
+  <filter id="soft-hero"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<linearGradient id="sky-hero" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0c0d10"/><stop offset="1" stop-color="#2a1f1c"/>
+</linearGradient>
+<linearGradient id="asphalt-hero" x1="0" y1="1" x2="1" y2="0">
+  <stop offset="0" stop-color="#1f2125"/><stop offset="1" stop-color="#34302d"/>
+</linearGradient>
+<rect width="2400" height="567" fill="url(#sky-hero)"/>
+<rect y="567" width="2400" height="783" fill="#0f1110"/>
+<ellipse cx="1728" cy="567" rx="840" ry="216" fill="#ff5a1f" fill-opacity="0.22" filter="url(#soft-hero)"/>
+<path d="M 0 567 C 480 499.5 840 540 1200 513 S 2040 553.5 2400 526.5 L 2400 569 L 0 569 Z" fill="#08090a"/>
+<path d="M 48 1350 C 600 945 1200 675 2400 580.5 L 2400 641.3 C 1680 729 1440 1026 2064 1350 Z" fill="url(#asphalt-hero)"/>
+<path d="M 48 1350 C 600 945 1200 675 2400 580.5" fill="none" stroke="#e9e6df" stroke-width="26"/>
+<path d="M 48 1350 C 600 945 1200 675 2400 580.5" fill="none" stroke="#E3161B" stroke-width="26" stroke-dasharray="70 70"/>
+<path d="M 2400 641.3 C 1680 729 1440 1026 2064 1350" fill="none" stroke="#e9e6df" stroke-width="18"/>
+<path d="M 2400 641.3 C 1680 729 1440 1026 2064 1350" fill="none" stroke="#E3161B" stroke-width="18" stroke-dasharray="55 55"/>
+<path d="M 1056 1350 C 1032 972 1440 702 2400 610.2" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="6" stroke-dasharray="90 80"/>
+<rect x="2209.8" y="567" width="365.5" height="4.2" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1804.9" y="789.3" width="645" height="4.1" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="580.8" y="1118.3" width="416.5" height="4.1" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1122.9" y="1028.6" width="745.4" height="2.4" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1652.4" y="1190.1" width="578.3" height="4.7" fill="#fff" fill-opacity="0.2" filter="url(#blurx-hero)"/><rect x="804.9" y="818.3" width="694.3" height="2.5" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="707.7" y="856.2" width="754.4" height="4.2" fill="#fff" fill-opacity="0.2" filter="url(#blurx-hero)"/><rect x="656.4" y="606.6" width="528.4" height="3.3" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="131.7" y="1180.6" width="411.3" height="4" fill="#fff" fill-opacity="0.2" filter="url(#blurx-hero)"/><rect x="397.3" y="914.5" width="435.4" height="3.1" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1276" y="791.5" width="560.4" height="4.7" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1524.3" y="1149.5" width="572.6" height="3.5" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="952.1" y="1201.2" width="616.9" height="3.8" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="939.4" y="790.2" width="668.8" height="2.3" fill="#E3161B" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="976.3" y="619.5" width="284.1" height="5" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="346.2" y="993.8" width="466.3" height="2.4" fill="#fff" fill-opacity="0.2" filter="url(#blurx-hero)"/><rect x="2137.4" y="1164.1" width="723.1" height="4.3" fill="#E3161B" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="595.9" y="574.1" width="237.6" height="3.9" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1174.5" y="1067.3" width="604.5" height="4.6" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="2146.3" y="819.4" width="263" height="2" fill="#fff" fill-opacity="0.2" filter="url(#blurx-hero)"/><rect x="2213.1" y="996.9" width="204.6" height="2.6" fill="#E3161B" fill-opacity="0.2" filter="url(#blurx-hero)"/><rect x="1630.5" y="948.6" width="351.8" height="2.6" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1846.6" y="602.3" width="612.4" height="3.5" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="2205.7" y="641.5" width="270.5" height="4.7" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="2067.3" y="1163.1" width="787.6" height="4.3" fill="#E3161B" fill-opacity="0.1" filter="url(#blurx-hero)"/><rect x="1746.4" y="734.5" width="721.3" height="2.7" fill="#fff" fill-opacity="0.1" filter="url(#blurx-hero)"/>
+
+<rect width="2400" height="1350" fill="url(#vignette-hero)"/>
+<rect width="2400" height="1350" filter="url(#grain-hero)"/>
+<text x="72" y="1296" font-family="ui-monospace, Menlo, monospace" font-size="26.4" letter-spacing="3" fill="#fff" fill-opacity="0.42">PLACEHOLDER · hero/hero-main · 2400×1350</text></svg>

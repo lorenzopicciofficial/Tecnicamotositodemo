@@ -1,93 +1,92 @@
 # Design Direction
 
-> Direzione proposta per la demo. Tutti i valori sono centralizzati in `app/globals.css` (blocco `@theme`) e possono essere sostituiti senza toccare i componenti.
+> Valori centralizzati in `app/globals.css` (blocchi `@theme` e `:root`). Un rebrand non richiede di toccare i componenti.
 
 ## Mood
 
-**Paddock al tramonto, non videogioco.**
+**Paddock, non videogioco.** Scuro, pulito, tecnico, editoriale.
 
-- Cinematografico: immagini a tutta larghezza, overlay scuri, luce radente.
-- Editoriale: tipografia grande, molto spazio negativo, griglie asimmetriche.
-- Tecnico: dettagli in monospace come un foglio tempi (round, date, numeri).
-- Italiano: accento rosso racing e una sottile striscia tricolore, usata con parsimonia.
-- Aggressivo ma elegante: tagli diagonali leggeri, niente neon, niente glow, niente glitch.
+- Fotografia racing grande e autentica (quando disponibile).
+- Tipografia condensed forte; numeri di gara e posizioni come elementi grafici.
+- Rosso usato con controllo (< 5% della superficie): posizioni, prossimo round, CTA.
+- Tricolore solo come micro-dettaglio.
+- Movimento sottile: ingressi on-scroll, zoom lento dell'hero, hover discreti.
 
-Riferimenti di tono: siti dei team ufficiali MotoGP/WorldSBK e F1, riviste motorsport premium.
+Da evitare: cyberpunk, neon, glassmorphism eccessivo, telemetria finta, statistiche decorative, estetica SaaS.
+
+## Audit dell'iterazione v0.2
+
+| Prima (generico) | Ora (Tecnica Moto) |
+|---|---|
+| Campionati A/B/C in righe uguali | 2 card programma reali con piloti, best result e next round |
+| Rider card "00" con ritratti fittizi | Roster tipografico con numeri reali, filtrabile, compatto su mobile |
+| Tabella risultati piena di "TBC" | Grafica highlight: circuito + anno + P1/P2 |
+| Ticker con dati mock | Barra statica: next round + ultimo highlight reali |
+| Pilastri generici (Competition, Engineering…) | Timeline storica 2004 → c. 2008 → 2026 + profilo del team manager |
+| Eyebrow numerati "01 — …" | Etichette significative (The team, 2026 season…) |
+| Social con link "#" | Nascosti finché non verificati |
+
+Punti di forza mantenuti: palette, tipografia, sezione news chiara, mosaico gallery, fascia partner rossa.
 
 ## Colori
 
 | Token | Valore | Uso |
 |---|---|---|
-| `ink` | `#0B0B0C` | Sfondo principale |
-| `carbon` | `#121316` | Superfici / sezioni alternate |
-| `graphite` | `#1C1E22` | Card, superfici rialzate |
-| `line` | `#2A2D33` | Bordi, divisori |
-| `steel` | `#8B9099` | Testo secondario |
-| `bone` | `#F3F1EC` | Testo primario su scuro, sezioni chiare |
-| `racing` | `#E3161B` | Accento principale (CTA, indicatori) |
-| `racing-deep` | `#A80F14` | Hover / stati attivi |
-| `flag-green` / `flag-white` / `flag-red` | tricolore | Solo micro-dettagli (striscia) |
-
-Regola: il rosso copre **meno del 5%** della superficie. È un segnale, non uno sfondo.
+| `ink` / `carbon` / `graphite` | `#0B0B0C` / `#121316` / `#1C1E22` | Fondi e superfici |
+| `line` | `#2A2D33` | Bordi |
+| `steel` / `mist` / `bone` | `#8B9099` / `#C9CCD1` / `#F3F1EC` | Testo secondario, terziario, primario |
+| `racing` / `racing-deep` | `#E3161B` / `#A80F14` | Accento |
+| `flag-*` | tricolore | Micro-dettagli |
 
 ## Typography
 
-| Ruolo | Font | Note |
-|---|---|---|
-| Display | **Barlow Condensed** 600/700/800 (+ italic 800) | Titoli, numeri pilota, nav. Uppercase, tracking stretto |
-| Body | **Inter** (variable) | Paragrafi, UI |
-| Data | **JetBrains Mono** 400/500 | Round, date, label tecniche, "timing sheet" |
+| Ruolo | Font |
+|---|---|
+| Display | Barlow Condensed 500–800 (+ italic) |
+| Body | Inter |
+| Dati | JetBrains Mono (round, date, etichette) |
 
-Caricati con `next/font/google` (self-hosting automatico, nessuna richiesta a Google a runtime).
+Scala display fluida (`--text-display-*`, `clamp()`).
 
-Scala display fluida con `clamp()` (token `--text-display-*`): dal mobile al desktop wide senza breakpoint rigidi.
+## Fotografia
 
-## Spacing e layout
+Priorità di richiesta al team:
+1. **Hero**: moto del team in pista, possibilmente orizzontale con spazio a sinistra per il titolo.
+2. **Piloti**: ritratti 4:5, con e senza casco.
+3. **Andrea Zappa**: ritratto 4:5.
+4. **Box / garage / meccanici** (sezioni Team e Race with us).
+5. **Dettagli tecnici**: freni, sospensioni, pneumatici, elettronica.
+6. **Gara**: partenze, griglia, bagnato, podio.
 
-- Container max `1440px`, gutter fluido `clamp(1.25rem, 4vw, 3.5rem)`.
-- Spaziatura verticale delle sezioni fluida (`section-y`): da ~5rem su mobile a ~10rem su wide.
-- Griglia a 12 colonne su desktop, layout editoriali asimmetrici (7/5, 5/7).
-- Raggi minimi (`2px`–`4px`): il motorsport è tagliente, non arrotondato.
-
-## Utilizzo immagini
-
-- Formati: hero 16:9 / full-bleed, card 4:5 (piloti), 3:2 (news), mosaico misto (gallery).
-- Sempre con overlay gradiente per garantire leggibilità del testo (token `--gradient-*`).
-- Soggetti ideali (da richiedere al team): moto in piega, box/garage, dettagli meccanici, piloti con casco, meccanici al lavoro, griglia di partenza, podio.
-- Nella demo: **placeholder SVG locali** in `public/images/`, etichettati "PLACEHOLDER" per non essere scambiati per materiale reale.
-- Produzione: JPG/WebP ottimizzati via `next/image`, alt text descrittivi obbligatori nel modello dati.
+Regole tecniche:
+- Ogni immagine è un `ImageAsset` nei dati; si cambia il percorso, non il componente.
+- `objectPosition` configurabile per immagine, per ritagli specifici.
+- `next/image` ottimizza automaticamente JPG/WebP; alt text obbligatorio.
+- Cartelle: `public/images/{brand,hero,team,championships,racing,riders,services,news,gallery,partners,cta}`.
 
 ## Componenti principali
 
 | Componente | Ruolo |
 |---|---|
-| `Container` | Larghezza massima e gutter |
-| `Button` | Varianti `primary` / `secondary` / `ghost`, come link o button |
-| `SectionHeading` | Eyebrow mono + titolo display + intro opzionale |
-| `Eyebrow` | Label mono con indice (es. `02 — Racing`) |
-| `RiderCard` | Ritratto 4:5, numero gigante, nome, campionato |
-| `RaceCard` | Circuito, round, date, stato, risultato |
-| `NewsCard` | Immagine, categoria, data, titolo, estratto |
-| `PartnerLogo` | Logo monocromo con hover, dimensione per tier |
-| `Reveal` | Animazione d'ingresso on-scroll |
-| `DemoBadge` | Marcatore "contenuto demo", disattivabile da `data/site.ts` |
+| `CoverImage` | Immagine a riempimento con crop dai dati |
+| `ProgramCard` | Programma/campionato: moto, piloti, best result, next round |
+| `ResultHighlight` | Risultato come grafica racing (feature / compact) |
+| `RiderRoster` + `RiderCard` | Roster filtrabile; riga su mobile, card su desktop, foto quando disponibile |
+| `SeasonCalendar` | Round della stagione con stato |
+| `SectionHeading`, `Eyebrow`, `Button`, `Container`, `Reveal`, `DemoBadge` | Base UI |
+| `NewsCard`, `PartnerLogo` | Editoriale, sponsor |
 
-## Stile delle animazioni
+## Copy
 
-- Solo CSS + un piccolo `IntersectionObserver`: **nessuna libreria di animazione**.
-- Ingressi: fade + slide verticale corto (24px), easing `cubic-bezier(0.22, 1, 0.36, 1)`, 700–900ms, stagger leggero.
-- Hero: lento zoom-out dell'immagine (Ken Burns) + titolo che sale per righe.
-- Hover: zoom immagini lento (1.04), linee rosse che si estendono, frecce che scorrono.
-- Ticker del prossimo appuntamento: scorrimento lento, pausa on hover.
-- `prefers-reduced-motion`: tutte le animazioni disattivate.
+Frasi brevi e fattuali: *RACING SINCE 2004. · BUILT IN THE PADDOCK. · ON THE GRID IN 2026. · ON THE PODIUM. · RACE WITH US. · FROM THE PADDOCK.*
 
-## Principi responsive
+## Responsive
 
-| Breakpoint | Larghezza | Comportamento chiave |
-|---|---|---|
-| Mobile | < 640px | Menu a tutto schermo, CTA a larghezza piena, piloti e gallery in **scroll orizzontale con snap** |
-| Tablet | 640–1023px | Griglie a 2 colonne, hero ridotto a ~85vh |
-| Desktop | 1024–1535px | Layout editoriali asimmetrici, griglie complete |
-| Wide | ≥ 1536px | Tipografia display più grande, container 1440px con respiro laterale |
+| Larghezza | Scelte chiave |
+|---|---|
+| 375–430 | Roster a righe compatte, timeline anno/testo su due colonne, barra hero su due righe, CTA a tutta larghezza |
+| 768 | Card piloti a 2 colonne, programmi impilati, gallery a 2 colonne |
+| 1024+ | Programmi affiancati, highlight 7/5, roster a 4 colonne |
+| 1440+ | Container 1440px, tipografia display al massimo |
 
-Il mobile non è il desktop compresso: ordine dei contenuti, dimensioni e pattern di interazione cambiano (carousel con snap, card impilate, tipografia ricalibrata).
+Verificato senza overflow orizzontale a 375, 390, 430, 768, 1024, 1440 e 1920 px.

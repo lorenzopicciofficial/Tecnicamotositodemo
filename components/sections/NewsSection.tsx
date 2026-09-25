@@ -1,9 +1,12 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { NewsCard } from "@/components/ui/NewsCard";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { home } from "@/data/home";
+import { site } from "@/data/site";
+import { hasPlaceholders } from "@/lib/content";
 import type { NewsArticle } from "@/lib/types";
 
 type NewsSectionProps = {
@@ -26,9 +29,12 @@ export function NewsSection({ articles }: NewsSectionProps) {
             eyebrow={copy.eyebrow}
             title={copy.title}
             action={
-              <Button href={copy.cta.href} variant="secondary" tone="light">
-                {copy.cta.label}
-              </Button>
+              <div className="flex flex-wrap items-center gap-4">
+                {hasPlaceholders(articles) && <DemoBadge label={site.labels.demoArticles} className="text-ink" />}
+                <Button href={copy.cta.href} variant="secondary" tone="light">
+                  {copy.cta.label}
+                </Button>
+              </div>
             }
           />
         </Reveal>

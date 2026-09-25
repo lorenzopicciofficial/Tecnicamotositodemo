@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" width="1200" height="1500" preserveAspectRatio="xMidYMid slice">
+<defs>
+  <filter id="grain-az" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/>
+    <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.07 0"/>
+  </filter>
+  <radialGradient id="vignette-az" cx="50%" cy="50%" r="75%">
+    <stop offset="55%" stop-color="#000" stop-opacity="0"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.75"/>
+  </radialGradient>
+  <filter id="blurx-az"><feGaussianBlur stdDeviation="14 0"/></filter>
+  <filter id="soft-az"><feGaussianBlur stdDeviation="40"/></filter>
+</defs>
+<radialGradient id="studio-az" cx="50%" cy="35%" r="70%">
+  <stop offset="0" stop-color="#2b2e34"/><stop offset="1" stop-color="#0b0b0c"/>
+</radialGradient>
+<linearGradient id="rim-az" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#fff" stop-opacity="0.05"/><stop offset="1" stop-color="#E3161B" stop-opacity="0.8"/>
+</linearGradient>
+<linearGradient id="visor-az" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#3a3f47"/><stop offset="0.5" stop-color="#0d0e10"/><stop offset="1" stop-color="#2c2320"/>
+</linearGradient>
+<rect width="1200" height="1500" fill="url(#studio-az)"/>
+<text x="600" y="930" text-anchor="middle" font-family="Arial Narrow, Arial, sans-serif" font-weight="700" font-size="900" fill="#fff" fill-opacity="0.04"></text>
+<path d="M 96 1500 C 120 1140 336 990 600 990 C 864 990 1080 1140 1104 1500 Z" fill="#141518" stroke="url(#rim-az)" stroke-width="4"/>
+<path d="M 360 705 C 360 315 840 315 840 675 C 840 870 744 960 624 960 L 468 960 C 372 930 360 825 360 705 Z" fill="#1a1c20" stroke="url(#rim-az)" stroke-width="5"/>
+<path d="M 379.2 630 C 480 555 744 555 832.8 639 L 816 750 C 696 705 504 720 388.8 765 Z" fill="url(#visor-az)"/>
+<path d="M 588 441 C 672 447 748.8 501 787.2 585" fill="none" stroke="#E3161B" stroke-width="21.6" stroke-linecap="round"/>
+
+<rect width="1200" height="1500" fill="url(#vignette-az)"/>
+<rect width="1200" height="1500" filter="url(#grain-az)"/>
+<text x="36" y="1440" font-family="ui-monospace, Menlo, monospace" font-size="14" letter-spacing="3" fill="#fff" fill-opacity="0.42">PLACEHOLDER · team/andrea-zappa · 1200×1500</text></svg>

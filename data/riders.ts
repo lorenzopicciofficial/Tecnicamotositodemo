@@ -1,67 +1,49 @@
 import type { Rider } from "@/lib/types";
 
 /**
- * DEMO DATA — rider names, numbers and nationalities are placeholders.
+ * 2026 riders identified from championship documentation. Portraits are not yet
+ * available: cards render typographically until `portrait` is set.
  */
+const rider = (
+  id: string,
+  firstName: string,
+  lastName: string,
+  number: string | null,
+  championshipId: string,
+  sourceIds: string[],
+  extra: Partial<Rider> = {},
+): Rider => ({
+  id,
+  firstName,
+  lastName,
+  number,
+  championshipId,
+  season: 2026,
+  role: "rider",
+  nationality: null,
+  portrait: null,
+  bio: null,
+  active: true,
+  verification: "public-source",
+  sourceIds,
+  ...extra,
+});
+
+const aprilia = "aprilia-rs457-2026";
+const suzuki = "suzuki-gsx8r-2026";
+const apriliaSources = ["aprilia-rs457-trophy", "civ"];
+const suzukiSources = ["suzuki-press"];
+
 export const riders: Rider[] = [
-  {
-    id: "rider-one",
-    slug: "rider-one",
-    firstName: "Rider",
-    lastName: "One",
-    number: null,
-    nationality: null,
-    championshipId: "championship-a",
-    bike: null,
-    bio: "Placeholder bio: background, racing career and goals for the season.",
-    portrait: {
-      src: "/images/riders/rider-01.svg",
-      alt: "Placeholder portrait of Rider One wearing a racing helmet",
-      width: 1200,
-      height: 1500,
-      isPlaceholder: true,
-    },
-    socials: [],
-    isPlaceholder: true,
-  },
-  {
-    id: "rider-two",
-    slug: "rider-two",
-    firstName: "Rider",
-    lastName: "Two",
-    number: null,
-    nationality: null,
-    championshipId: "championship-a",
-    bike: null,
-    bio: "Placeholder bio: background, racing career and goals for the season.",
-    portrait: {
-      src: "/images/riders/rider-02.svg",
-      alt: "Placeholder portrait of Rider Two wearing a racing helmet",
-      width: 1200,
-      height: 1500,
-      isPlaceholder: true,
-    },
-    socials: [],
-    isPlaceholder: true,
-  },
-  {
-    id: "rider-three",
-    slug: "rider-three",
-    firstName: "Rider",
-    lastName: "Three",
-    number: null,
-    nationality: null,
-    championshipId: "championship-b",
-    bike: null,
-    bio: "Placeholder bio: background, racing career and goals for the season.",
-    portrait: {
-      src: "/images/riders/rider-03.svg",
-      alt: "Placeholder portrait of Rider Three wearing a racing helmet",
-      width: 1200,
-      height: 1500,
-      isPlaceholder: true,
-    },
-    socials: [],
-    isPlaceholder: true,
-  },
+  rider("andrea-benvenuti", "Andrea", "Benvenuti", "263", aprilia, apriliaSources),
+  rider("nikolas-sgroi", "Nikolas", "Sgroi", "33", aprilia, apriliaSources),
+  rider("riccardo-bianco", "Riccardo", "Bianco", "22", aprilia, apriliaSources),
+  rider("marco-como", "Marco", "Como", "11", suzuki, suzukiSources),
+  rider("lorenzo-mandrile", "Lorenzo", "Mandrile", "22", suzuki, suzukiSources),
+  rider("sebastiano-zerbo", "Sebastiano", "Zerbo", "81", suzuki, suzukiSources),
+  rider("nicola-agazzi", "Nicola", "Agazzi", "88", suzuki, suzukiSources),
+  rider("andrea-zappa-wildcard", "Andrea", "Zappa", null, suzuki, suzukiSources, {
+    role: "wildcard",
+    teamMemberId: "andrea-zappa",
+  }),
 ];

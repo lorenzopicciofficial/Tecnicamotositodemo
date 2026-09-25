@@ -1,131 +1,76 @@
 # Content Model
 
-> Obiettivo: nessun contenuto hardcoded nei componenti. I tipi vivono in `lib/types.ts`, i dati demo in `data/`.
-> Il modello è volutamente semplice e mappabile 1:1 su un headless CMS (Sanity, Payload, Storyblok…) nell'MVP.
+> Tipi in `lib/types.ts`, dati in `data/`, accesso tramite `lib/content.ts`.
+> Dati statici tipizzati: sufficienti per la demo e mappabili 1:1 su un headless CMS.
 
 ## Convenzioni
 
-- Ogni entità ha un `id` stabile; le relazioni usano gli `id` (es. `riderIds`, `championshipId`).
-- I campi che richiedono verifica sono **nullable** (`string | null`): il frontend mostra "TBC" invece di inventare.
-- `isPlaceholder: true` marca i record demo da sostituire.
-- Date in formato ISO `YYYY-MM-DD`.
-- Ogni immagine è un `ImageAsset` con `alt` obbligatorio.
+- **Stato di verifica** su ogni record fattuale (`verification`):
+  - `confirmed`: confermato da Tecnica Moto Racing (nessuno per ora);
+  - `public-source`: da fonti pubbliche, in attesa di conferma;
+  - `placeholder`: contenuto demo da sostituire.
+- **Fonti**: `sourceIds` rimanda a `data/sources.ts` (vedi [CONTENT_SOURCES.md](./CONTENT_SOURCES.md)).
+- I campi incerti sono **nullable** e il sito li mostra come "TBC".
+- Le relazioni usano gli `id` (es. `rider.championshipId`).
+- Tutto il contenuto stagionale ha `season`. Nessuna data è scritta nei componenti.
+- Le immagini sono `ImageAsset` con `alt` obbligatorio e `objectPosition` opzionale.
 
-## Tipi condivisi
-
-```ts
-ImageAsset   { src, alt, width, height, isPlaceholder?, credit? }
-SocialLink   { platform: 'instagram' | 'facebook' | 'youtube' | 'x' | 'tiktok' | 'linkedin', url, label }
-```
-
-## Entità
-
-### Team — `data/team.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `name` | string | "Tecnica Moto Racing" |
-| `headline` | string | Headline hero |
-| `tagline` | string | Sottotitolo hero |
-| `intro` | string[] | Paragrafi della sezione Team |
-| `pillars` | `{ title, description }[]` | Valori / punti di forza |
-| `foundedYear` | number \| null | Da confermare |
-| `basedIn` | string \| null | Sede |
-| `images` | `{ hero, primary, secondary }` | ImageAsset |
-| `contacts` | `{ general, partnerships, media }` | email \| null |
-| `socials` | SocialLink[] | |
-
-### Championship — `data/championships.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `id`, `slug` | string | |
-| `name` | string | |
-| `category` | string \| null | Classe/categoria |
-| `season` | number \| null | |
-| `description` | string | |
-| `image` | ImageAsset | |
-| `riderIds` | string[] | Relazione con Rider |
-| `isPlaceholder` | boolean | |
-
-### Rider — `data/riders.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `id`, `slug` | string | |
-| `firstName`, `lastName` | string | |
-| `number` | string \| null | Stringa per preservare zeri iniziali |
-| `nationality` | string \| null | Codice ISO 3166 alpha-2 |
-| `championshipId` | string \| null | |
-| `bike` | string \| null | Moto / costruttore |
-| `bio` | string | |
-| `portrait` | ImageAsset | 4:5 |
-| `socials` | SocialLink[] | |
-| `isPlaceholder` | boolean | |
-
-### Race — `data/races.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `id` | string | |
-| `championshipId` | string | |
-| `round` | number \| null | |
-| `name` | string | Nome evento |
-| `circuit` | `{ name, city, country }` | country ISO alpha-2 \| null |
-| `startDate`, `endDate` | string (ISO) | |
-| `status` | `'upcoming' \| 'completed' \| 'cancelled'` | Guida "ultima gara" / "prossima gara" |
-| `results` | RaceResult[] | Vuoto se `upcoming` |
-| `image` | ImageAsset | |
-
-### RaceResult (annidato in Race)
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `riderId` | string | |
-| `session` | string | Es. "Race 1", "Race 2", "Qualifying" |
-| `position` | number \| null | null → "TBC" |
-| `status` | `'classified' \| 'dnf' \| 'dns' \| 'dsq'` | |
-| `points` | number \| null | |
-
-### NewsArticle — `data/news.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `id`, `slug` | string | |
-| `title`, `excerpt` | string | |
-| `category` | `'race-report' \| 'team' \| 'riders' \| 'partners'` | |
-| `publishedAt` | string (ISO) | |
-| `image` | ImageAsset | 3:2 |
-| `href` | string | In demo: `#` |
-
-### Partner — `data/partners.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `id` | string | |
-| `name` | string | |
-| `tier` | `'title' \| 'premium' \| 'official' \| 'technical'` | Determina dimensione e posizione |
-| `logo` | ImageAsset | Preferibilmente SVG monocromo |
-| `url` | string \| null | |
-| `order` | number | Ordine contrattuale all'interno del tier |
-
-### GalleryItem — `data/gallery.ts`
-
-| Campo | Tipo | Note |
-|---|---|---|
-| `id` | string | |
-| `image` | ImageAsset | |
-| `caption` | string \| null | |
-| `raceId` | string \| null | Collegamento opzionale a una gara |
-| `layout` | `'default' \| 'wide' \| 'tall'` | Posizione nel mosaico |
-
-## File di supporto
+## File
 
 | File | Contenuto |
 |---|---|
-| `data/site.ts` | Nome sito, URL, metadata SEO, flag `isDemo`, voci di navigazione, etichette UI (base per i18n) |
-| `data/home.ts` | Testi della homepage: eyebrow, titoli, intro e CTA di ogni sezione |
-| `lib/content.ts` | Query sui dati: `getLatestRace()`, `getNextRace()`, `getRiderById()`… |
-| `lib/format.ts` | Formattazione date e posizioni |
+| `data/site.ts` | Menu, SEO, flag `isDemo`, etichette UI |
+| `data/home.ts` | Testi e CTA delle sezioni della homepage |
+| `data/sources.ts` | Registro delle fonti pubbliche |
+| `data/team.ts` | Identità, storia, fatti, località, contatti, social |
+| `data/people.ts` | Staff (`TeamMember`) |
+| `data/championships.ts` | Programmi (attivi e passati) |
+| `data/riders.ts` | Piloti per stagione e campionato |
+| `data/races.ts` | Eventi, risultati, highlight, prossimo round |
+| `data/services.ts` | Servizi *Race with us* |
+| `data/news.ts` | Articoli |
+| `data/partners.ts` | Partner per livello |
+| `data/gallery.ts` | Immagini per categoria |
 
-Quando arriverà un CMS, **solo `lib/content.ts` cambierà**: i componenti continueranno a ricevere gli stessi tipi.
+## Entità
+
+```ts
+Team          { name, shortName, descriptor, foundedYear, intro[], history: HistoryMilestone[],
+                facts[], location { city, country, fullAddress, showFullAddress },
+                images { hero, primary, secondary }, contacts { general, partnerships, media }, socials[] }
+HistoryMilestone { yearLabel, title, description, verification, sourceIds }
+TeamMember    { id, firstName, lastName, role, highlights[], bio, portrait, featured, verification, sourceIds }
+Championship  { id, slug, name, shortName, season, bike, description, image, logo, officialUrl,
+                active, showOnHomepage, verification, sourceIds }
+Rider         { id, firstName, lastName, number, championshipId, season, role: rider|wildcard,
+                teamMemberId?, nationality, portrait, bio, active, verification, sourceIds }
+RaceEvent     { id, championshipId, season, round, circuit { name, city, country }, startDate, endDate,
+                status: upcoming|completed|cancelled, label, conditions, results: RaceResult[],
+                highlightOrder, image, verification, sourceIds }
+RaceResult    { riderId, session, position, outcome: classified|dnf|dns|dsq, points }
+Service       { id, title, summary, context[], verification, sourceIds }
+NewsArticle   { id, slug, title, excerpt, category, publishedAt, relatedRaceId, image, href, verification }
+Partner       { id, name, tier: title|premium|official|technical, logo, url, order, verification }
+GalleryItem   { id, image, caption, category, raceId, layout: default|wide|tall, verification }
+```
+
+Relazioni principali:
+- `Rider → Championship` (`championshipId`); un pilota può essere anche `TeamMember` (`teamMemberId`, es. Andrea Zappa wildcard).
+- `RaceEvent → Championship`; `RaceResult → Rider`.
+- `NewsArticle → RaceEvent` (`relatedRaceId`); `GalleryItem → RaceEvent` (`raceId`).
+
+## Logica derivata (`lib/content.ts`)
+
+| Funzione | Regola |
+|---|---|
+| `getNextRound()` | Primo evento `upcoming` con data, in ordine cronologico |
+| `getRaceHighlights()` | Eventi con `highlightOrder` e risultati |
+| `getActiveChampionships()` | `active && showOnHomepage`; aggiunge piloti, miglior risultato e prossimo round |
+| `getSeasonCalendar()` | Eventi di un campionato e stagione, ordinati per round |
+| `hasPlaceholders()` | Mostra i badge demo solo dove servono |
+
+## Aggiornamento dopo una gara
+
+1. In `data/races.ts` imposta `status: "completed"` e aggiungi i `results`.
+2. Se il risultato merita l'homepage, imposta `highlightOrder`.
+3. Il prossimo evento `upcoming` con data diventa automaticamente il "Next round".

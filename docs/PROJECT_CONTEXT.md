@@ -1,73 +1,80 @@
 # Project Context
 
-> Stato: **concept / demo non richiesta formalmente e non approvata dal cliente.**
-> Ultimo aggiornamento: 2026-09-25
+> Stato: **concept / demo non approvata dal cliente.**
+> Ultimo aggiornamento: 2026-09-25 — iterazione "Tecnica Moto authentic" (v0.2)
 
 ## 1. Situazione commerciale
 
-- La demo è un'iniziativa **proattiva** di PCC Service verso Tecnica Moto Racing.
-- Non esiste (ancora) un incarico, un budget o un referente tecnico lato cliente.
-- La demo serve come **strumento di apertura della conversazione**: far vedere, non spiegare, come potrebbe apparire un sito all'altezza di un team motorsport professionale.
-- Il successo della demo si misura in: interesse del team, richiesta di un incontro, disponibilità a fornire materiale ufficiale.
+- Proposta preparata autonomamente dallo sviluppatore prima del primo incontro sui requisiti.
+- Tecnica Moto Racing ha risposto positivamente al primo contatto: c'è interesse a discutere un redesign.
+- Nessun incarico, budget, sitemap o contenuto è stato ancora approvato.
+- Motivazione: la presenza online attuale del team non sembra comunicare pienamente livello, storia e attività del team.
 
 ## 2. Scopo della demo
 
-1. Mostrare concretamente una possibile nuova direzione visiva e di contenuto.
-2. Creare una base di discussione: struttura, tono, priorità dei contenuti.
-3. Essere modificabile in poche ore dopo il feedback (colori, font, testi, sezioni, immagini).
-4. Diventare, se approvata, la base tecnica dell'MVP (non codice "usa e getta").
+Reazione che vogliamo ottenere: **"Questo sembra davvero Tecnica Moto"**, non "un bel template racing".
 
-## 3. Cosa sappiamo
+1. Mostrare una possibile nuova direzione, costruita su fatti reali del team.
+2. Dare al team qualcosa di concreto a cui reagire.
+3. Rendere più produttivo il prossimo incontro.
+4. Essere una base tecnica riutilizzabile per l'MVP.
 
-- Nome del team: **Tecnica Moto Racing**.
-- Si tratta di un team italiano attivo nel motorsport motociclistico.
-- Il focus del sito dovrà essere il **team e l'attività racing**, non un sito aziendale generico.
-- Esiste (presumibilmente) un sito attuale, i cui colori **non** vanno considerati vincolanti.
+## 3. Cosa sappiamo (fonti pubbliche, da confermare)
+
+Dettaglio e fonti in [CONTENT_SOURCES.md](./CONTENT_SOURCES.md).
+
+- Attività racing dal **2004**, inizialmente come *Mototecnica Racing Team*; dal 2008 circa con il nome *Tecnica Moto*.
+- **Andrea Zappa**: team manager; ex pilota (esperienze in Spagna, in Europa e wildcard a livello mondiale); istruttore di guida.
+- Programmi 2026: **Aprilia RS 457 Trophy** (3 piloti) e **Suzuki GSX-8R Cup** (4 piloti, più Andrea Zappa come wildcard).
+- Risultati 2026 selezionati: Vallelunga (RS 457) P2 Benvenuti; Misano (GSX-8R, bagnato) P1 Como e P2 Zappa.
+- Prossimo round al 25/09/2026: RS 457 Trophy, **Misano, 04/10/2026** (ultimo round).
+- Il team offre anche servizi: assistenza in pista (gare, track day, test), noleggio moto, supporto su moto dei clienti, setup meccanico ed elettronico, corsi di guida.
+- Contatti pubblici: info@tecnicamotoracing.it; sede legale a Capiago Intimiano; referenti Andrea Zappa ed Elena Barolo (ruolo non indicato).
 
 ## 4. Cosa NON sappiamo
 
-- Campionati e categorie in cui il team corre (attuali e passati).
-- Piloti, numeri di gara, moto/costruttori utilizzati.
-- Storia del team: anno di fondazione, risultati, titoli.
-- Sponsor e partner attuali, e i loro obblighi di visibilità contrattuali.
-- Brand identity ufficiale: logo vettoriale, colori, font, tone of voice.
-- Lingue richieste (IT / EN / altre).
-- Chi aggiornerà il sito e con quale frequenza.
-- Disponibilità di foto e video professionali e relativi diritti d'uso.
-- Hosting, dominio, email e strumenti già in uso.
+- Brand identity ufficiale (logo vettoriale, colori, font).
+- Foto e video professionali disponibili e relativi diritti.
+- Date dei round già disputati; calendario completo della GSX-8R Cup.
+- Classifiche, punti, sessioni (gara 1 / gara 2) dei risultati raccolti.
+- Partner e sponsor attuali, livelli e obblighi di visibilità.
+- Profili social ufficiali (per ora **nascosti** nel sito).
+- Dettagli dei servizi: disponibilità, condizioni, prezzi.
+- Programmi passati da raccontare (Pirelli Cup, IRC Cup e altri) e con che livello di dettaglio.
+- Lingua/e del sito; chi lo aggiornerà.
 
 ## 5. Vincoli
 
-- **Nessun fatto inventato**: risultati, anni, nomi, sponsor, categorie, numeri sono placeholder chiaramente riconoscibili.
-- **Nessuna dipendenza da immagini remote** non controllate: tutte le immagini sono locali in `public/images/`.
-- **Nessun contenuto hardcoded nei componenti**: tutto passa da `data/`.
-- Stack scelto: Next.js + TypeScript + Tailwind CSS, dipendenze minime.
-- Tempo limitato: priorità a una homepage eccellente, non a molte pagine.
+- **Nessun fatto inventato**. Ogni dato ha uno stato: `confirmed`, `public-source` o `placeholder`.
+- Contenuti centralizzati in `data/`; nessuna data o risultato scritto direttamente nei componenti.
+- Nessuna immagine editoriale di terzi copiata nel repository: solo placeholder locali finché il team non fornisce materiale.
+- Nessuna dipendenza aggiuntiva, nessun backend o CMS in questa fase.
+- Contatti personali (telefoni) mai pubblicati.
 
 ## 6. Assunzioni (da validare)
 
 | # | Assunzione | Impatto se falsa |
 |---|---|---|
-| A1 | Il pubblico è internazionale → testi demo in **inglese** | Basso: i testi sono in `data/`, i18n pianificabile |
-| A2 | Il team corre in più di un campionato/categoria | Basso: la sezione Racing gestisce 1..n elementi |
-| A3 | Il team ha più di un pilota | Basso: la griglia si adatta a 1..n piloti |
-| A4 | Gli sponsor sono un asset commerciale chiave | Medio: la sezione Partners ha forte rilievo |
-| A5 | Il sito sarà aggiornato da non-sviluppatori nel medio termine | Alto: influenza la scelta di un CMS nell'MVP |
-| A6 | Il rosso racing è un accento plausibile per un team italiano | Basso: colore centralizzato in un solo token |
+| A1 | Pubblico internazionale → interfaccia in inglese | Basso: testi in `data/` |
+| A2 | Il racing è il cuore del sito; i servizi sono una seconda anima commerciale | Medio: ordine delle sezioni |
+| A3 | I round RS 457 seguono l'ordine del calendario pubblicato (R01–R05) | Basso: campo `round` |
+| A4 | La sede legale coincide con la località da comunicare | Basso: mostrata solo la città |
+| A5 | Rosso racing come accento resta coerente con il brand | Basso: un solo token |
 
 ## 7. Note operative
 
-- Il sito attuale del team **non è stato analizzato** per questa demo: va fatto prima della Demo v1 (contenuti riutilizzabili, URL da redirigere).
-- **Logging**: nessuna policy definita. La demo è interamente statica e non registra nulla; una policy (errori con timestamp/requestId, nessun dato personale) andrà definita nell'MVP insieme al form di contatto.
-- La demo invia `noindex` e blocca i crawler finché `site.isDemo` è `true`.
+- **Dati sensibili al tempo**: prossimo round e risultati vanno aggiornati dopo ogni gara (`data/races.ts`). Dopo il 04/10/2026 il blocco "Next round" sparisce da solo se nessun evento è `upcoming` con data.
+- **Logging**: non è definita una policy. Il sito è statico e non registra nulla; la policy andrà definita nell'MVP insieme al form di contatto.
+- Finché `site.isDemo` è `true`, il sito invia `noindex` e `robots.txt` blocca i crawler.
 
 ## 8. Rischi principali
 
 | Rischio | Probabilità | Mitigazione |
 |---|---|---|
-| Il cliente percepisce i placeholder come errori o informazioni sbagliate | Media | Badge "Demo content" visibile, testi placeholder evidenti, presentazione guidata |
-| Direzione grafica lontana dall'identità reale del team | Media | Design token centralizzati: cambio palette/font in minuti |
-| Mancanza di foto professionali per la versione finale | Alta | Chiedere subito archivio media e diritti; pianificare shooting |
-| Scope creep (e-commerce, area riservata, live timing) prima dell'MVP | Media | Roadmap esplicita con fasi separate |
-| Obblighi contrattuali sponsor non rispettati (ordine, dimensione loghi) | Media | Modello dati partner con `tier` e `order`; validazione col cliente |
-| Demo realizzata senza incarico → lavoro non remunerato | Alta | Mantenere scope contenuto; riutilizzare il codice nell'MVP |
+| Un dato pubblico è impreciso (nome, numero, risultato) | Media | Stato `public-source` e fonti tracciate; verifica in riunione |
+| Il team percepisce i placeholder come errori | Media | Badge "Demo", placeholder evidenti, presentazione guidata |
+| Dati datati al momento della presentazione | Alta | Tutto in `data/races.ts`; aggiornamento in pochi minuti |
+| Direzione grafica distante dal brand reale | Media | Design token centralizzati |
+| Mancanza di foto professionali | Alta | Richiesta prioritaria; struttura immagini già pronta |
+| Scope creep (shop, area riservata, live timing) | Media | Roadmap a fasi |
+| Lavoro non remunerato | Alta | Scope contenuto; codice riutilizzabile nell'MVP |

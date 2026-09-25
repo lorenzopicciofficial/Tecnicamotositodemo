@@ -1,93 +1,114 @@
 import { team } from "@/data/team";
-
-const mailto = (address: string | null) => (address ? `mailto:${address}` : "#contact");
+import { mailto } from "@/lib/format";
 
 /**
  * Homepage copy: section headings, intros and calls to action.
- * DEMO COPY — tone of voice to be validated with the team.
+ * Short and factual by design — wording to be validated with the team.
  */
 export const home = {
   hero: {
-    titleLines: ["Tecnica Moto", "Racing"],
-    primaryCta: { label: "Discover the team", href: "#team" },
-    secondaryCta: { label: "Race weekend", href: "#race-weekend" },
+    titleLines: ["Tecnica Moto", "Racing Team"],
+    positioning: { lead: "Racing since", emphasis: String(team.foundedYear) },
+    supporting: "Italian motorcycle racing. Built in the paddock.",
+    primaryCta: { label: "2026 season", href: "#racing" },
+    secondaryCta: { label: "Race with us", href: "#services" },
   },
 
   team: {
-    eyebrow: "01 — The team",
-    title: "Italian precision. Racing mindset.",
-    cta: { label: "Our story", href: "#" },
+    eyebrow: "The team",
+    title: "From 2004 to the 2026 grid.",
+    managerEyebrow: "Team manager",
   },
 
   racing: {
-    eyebrow: "02 — Racing",
-    title: "Where we compete",
-    intro:
-      "Championships and categories will be confirmed with the team. This layout supports one or more series, each with its own riders and calendar.",
-    cta: { label: "Full calendar", href: "#race-weekend" },
+    eyebrow: "2026 season",
+    title: "On the grid in 2026.",
+    highlightLabel: "Best result",
+    nextLabel: "Next round",
+  },
+
+  highlights: {
+    eyebrow: "Race highlights",
+    title: "On the podium.",
   },
 
   riders: {
-    eyebrow: "03 — Riders",
-    title: "The riders",
-    intro: "The people who take the team to the track. Profiles, numbers and portraits will be provided by the team.",
+    eyebrow: "2026 riders",
+    title: "The riders.",
   },
 
-  raceWeekend: {
-    eyebrow: "04 — Race weekend",
-    title: "Latest race. Next round.",
-    resultsTitle: "Results",
-    nextCta: { label: "Full calendar", href: "#" },
-    reportCta: { label: "Read the report", href: "#news" },
-    noResults: "Results will be published at the end of the weekend.",
+  nextRound: {
+    eyebrow: "Next round",
+    calendarTitle: "Season calendar",
+  },
+
+  services: {
+    eyebrow: "Services",
+    title: "Race with us.",
+    intro: "The crew that runs our race programs can support yours — at the track, in the garage and on the bike.",
+    cta: { label: "Ask the team", href: mailto(team.contacts.general, "Race with us") },
+    note: "Availability and prices on request.",
+    image: {
+      src: "/images/services/race-with-us.svg",
+      alt: "Placeholder: Tecnica Moto Racing garage with bikes being prepared",
+      width: 2000,
+      height: 1400,
+      isPlaceholder: true,
+    },
   },
 
   news: {
-    eyebrow: "05 — News",
-    title: "From the paddock",
+    eyebrow: "News",
+    title: "From the paddock.",
     cta: { label: "All news", href: "#" },
   },
 
   partners: {
-    eyebrow: "06 — Partners",
-    title: "Racing together",
-    intro:
-      "Partners are part of the team. Their support makes every race weekend possible, and their brand travels with us on track, in the paddock and online.",
+    eyebrow: "Partners",
+    title: "Racing together.",
+    intro: "Sponsors and partners make every season possible. Official partner logos will be shown here.",
     becomePartner: {
-      title: "Become a partner",
-      text: "Associate your brand with an Italian racing team. Let's talk about visibility, hospitality and activation opportunities.",
-      cta: { label: "Partnership enquiries", href: mailto(team.contacts.partnerships) },
+      title: "Partner with us",
+      text: "Put your brand on track with an Italian racing team: bikes, riders, garage and paddock.",
+      cta: { label: "Partnership enquiry", href: mailto(team.contacts.general, "Partnership") },
     },
   },
 
   gallery: {
-    eyebrow: "07 — Atmosphere",
-    title: "Racing, up close",
+    eyebrow: "Gallery",
+    title: "Racing up close.",
     cta: { label: "Full gallery", href: "#" },
   },
 
   finalCta: {
-    eyebrow: "Join the ride",
+    eyebrow: team.name,
     title: "Be part of the race.",
     // Decorative background: rendered with empty alt text.
-    backgroundImage: { src: "/images/cta/cta-background.svg", isPlaceholder: true },
+    backgroundImage: {
+      src: "/images/cta/cta-background.svg",
+      alt: "",
+      width: 2400,
+      height: 1350,
+      isPlaceholder: true,
+    },
     cards: [
       {
-        id: "follow",
-        title: "Follow the team",
-        text: "Race weekends, behind the scenes and team news on social media.",
+        id: "race",
+        title: "Race with us",
+        text: "Race support, bike rental, technical setup and rider coaching.",
+        cta: { label: "See services", href: "#services" },
       },
       {
-        id: "racing",
-        title: "Discover the racing",
-        text: "Championships, calendar and the latest results.",
-        cta: { label: "Explore racing", href: "#racing" },
+        id: "partner",
+        title: "Partner with us",
+        text: "Sponsorship and partnership opportunities for the racing season.",
+        cta: { label: "Partnership enquiry", href: mailto(team.contacts.general, "Partnership") },
       },
       {
         id: "contact",
         title: "Contact the team",
-        text: "Partnerships, media requests and general enquiries.",
-        cta: { label: "Get in touch", href: mailto(team.contacts.general) },
+        text: team.contacts.general ?? "",
+        cta: { label: "Write to us", href: mailto(team.contacts.general) },
       },
     ],
   },
@@ -96,10 +117,5 @@ export const home = {
     contactTitle: "Contact",
     exploreTitle: "Explore",
     legalTitle: "Legal",
-    contactLabels: {
-      general: "General",
-      partnerships: "Partnerships",
-      media: "Media",
-    },
   },
 } as const;

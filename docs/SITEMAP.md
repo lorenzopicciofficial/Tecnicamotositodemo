@@ -1,54 +1,45 @@
 # Sitemap
 
-> Proposta iniziale, **non definitiva**. Da validare con il cliente.
+> Proposta, **non approvata**. In questa fase esiste solo la homepage; il menu usa ancore.
 
-## Pagine consigliate per la demo (v0)
+## Homepage (demo v0.2)
 
-| Pagina | Route | Stato | Note |
+| # | Sezione | Ancora | Contenuto |
 |---|---|---|---|
-| Home | `/` | ✅ Realizzata | Pagina principale della demo, tutte le sezioni |
+| 1 | Hero | `#top` | Tecnica Moto Racing Team · Racing since 2004 · barra next round + highlight |
+| 2 | Team | `#team` | Storia 2004 → 2026, fatti chiave, profilo Andrea Zappa |
+| 3 | Racing | `#racing` | Programmi 2026: Aprilia RS 457 Trophy, Suzuki GSX-8R Cup |
+| 4 | Race highlights | `#results` | Misano 2026 P1–P2 (GSX-8R), Vallelunga 2026 P2 (RS 457) |
+| 5 | Riders | `#riders` | Roster 2026 filtrabile per campionato |
+| 6 | Next round | `#next-round` | Misano 04/10/2026 + calendario RS 457 |
+| 7 | Race with us | `#services` | Race support, bike rental, technical setup, rider coaching |
+| 8 | News | `#news` | From the paddock (articoli demo) |
+| 9 | Partners | `#partners` | Loghi per livello + *Partner with us* |
+| 10 | Gallery | `#gallery` | Racing up close |
+| 11 | CTA | `#contact` | Race with us / Partner with us / Contact |
 
-Nella demo v0 le voci di navigazione puntano ad **ancore della homepage** (`/#team`, `/#racing`, …). In questo modo il menu è funzionante senza pagine interne mediocri.
+Menu: Team · Racing · Riders · Services · News · Partners · Contact.
 
-### Sezioni della homepage
+## Pagine future (MVP)
 
-1. Hero
-2. Team (intro)
-3. Racing / Championships
-4. Riders
-5. Race weekend (ultimo risultato + prossimo appuntamento)
-6. News
-7. Partners
-8. Gallery
-9. CTA finale (follow / racing / contact)
-10. Footer
-
-## Pagine possibili future (MVP e oltre)
-
-| Pagina | Route proposta | Contenuto |
+| Pagina | Route proposta | Note |
 |---|---|---|
-| Team | `/team` | Storia, visione, staff tecnico, struttura, sede/workshop |
-| Racing | `/racing` | Campionati, calendario completo, classifiche |
-| Campionato | `/racing/[championship]` | Dettaglio campionato, gare, risultati |
-| Gara | `/racing/[championship]/[race]` | Report weekend, risultati sessioni, gallery |
-| Riders | `/riders` | Tutti i piloti |
-| Pilota | `/riders/[slug]` | Bio, statistiche verificate, social, gallery |
-| News | `/news` | Archivio con filtri per categoria |
-| Articolo | `/news/[slug]` | Articolo completo |
-| Partners | `/partners` | Partner per livello + proposta di sponsorizzazione |
-| Become a partner | `/partners/become-a-partner` | Pacchetti, audience, contatto commerciale |
-| Gallery | `/gallery` | Album per gara/stagione |
-| Contact | `/contact` | Form, contatti commerciali/media, sede |
-| Media / Press kit | `/media` | Loghi, foto HD, comunicati |
-| Legal | `/privacy`, `/cookie-policy`, `/legal` | Obbligatorie per l'MVP |
+| Team | `/team` | Storia completa, staff, workshop |
+| Profilo team manager | `/team/andrea-zappa` | Il modello dati `TeamMember` è già pronto |
+| Racing | `/racing` | Programmi attivi + storico (Pirelli Cup, IRC Cup… se confermati) |
+| Programma | `/racing/[slug]` | Calendario, risultati, piloti del campionato |
+| Pilota | `/riders/[id]` | Scheda, foto, risultati |
+| Race with us | `/services` | Dettaglio servizi, richiesta disponibilità |
+| News | `/news`, `/news/[slug]` | Categorie: race report, team news, behind the scenes, technical, announcement |
+| Partners | `/partners` | Partner attuali + media kit |
+| Contact | `/contact` | Form con instradamento (racing / servizi / sponsor) |
+| Legal | `/privacy`, `/cookie-policy` | Obbligatorie per la pubblicazione |
 
-## Elementi da validare con il cliente
+## Da validare con il cliente
 
-- [ ] Voci del menu principale e loro ordine.
-- [ ] Una o più lingue (struttura URL `/it`, `/en`?).
-- [ ] Necessità di pagine per singolo pilota e per singola gara.
-- [ ] Esistenza di una pagina dedicata alla ricerca sponsor.
-- [ ] Shop / merchandising (interno o link esterno).
-- [ ] Area media/press con download.
-- [ ] Storico stagioni passate (archivio risultati).
-- [ ] Pagine legali e dati societari da mostrare nel footer.
+- [ ] Ordine delle sezioni: racing prima dei servizi, o viceversa?
+- [ ] "Services" nel menu o una voce dedicata "Race with us"?
+- [ ] Profilo dedicato ad Andrea Zappa?
+- [ ] Storico dei programmi passati: pagina dedicata o solo timeline?
+- [ ] Una lingua o IT + EN (URL `/it`, `/en`)?
+- [ ] Pagina dedicata agli sponsor con media kit?

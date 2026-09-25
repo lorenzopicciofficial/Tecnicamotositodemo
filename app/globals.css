@@ -52,7 +52,6 @@
   --animate-hero-zoom: hero-zoom 3.2s var(--ease-racing) both;
   --animate-rise: rise 1.1s var(--ease-racing) both;
   --animate-fade-in: fade-in 1.2s var(--ease-racing) both;
-  --animate-ticker: ticker 48s linear infinite;
   --animate-scroll-cue: scroll-cue 2.4s var(--ease-racing) infinite;
 
   @keyframes hero-zoom {
@@ -77,11 +76,6 @@
     }
     to {
       opacity: 1;
-    }
-  }
-  @keyframes ticker {
-    to {
-      transform: translate3d(-50%, 0, 0);
     }
   }
   @keyframes scroll-cue {

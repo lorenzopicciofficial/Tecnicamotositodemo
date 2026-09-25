@@ -1,63 +1,54 @@
-import Image from "next/image";
+import { CoverImage } from "@/components/ui/CoverImage";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import type { RiderWithChampionship } from "@/lib/content";
-import { formatCountry, formatValue } from "@/lib/format";
 
 type RiderCardProps = {
   rider: RiderWithChampionship;
   className?: string;
 };
 
+/**
+ * Mobile: compact roster row. Tablet/desktop: card.
+ * Typographic by default (race number first); the portrait appears once provided.
+ */
 export function RiderCard({ rider, className }: RiderCardProps) {
-  const number = rider.number ?? site.labels.numberPlaceholder;
+  const isWildcard = rider.role === "wildcard";
+  const numberLabel = rider.number ?? (isWildcard ? "WC" : "—");
 
   return (
-    <article className={cn("group relative isolate overflow-hidden bg-graphite", className)}>
-      <div className="relative aspect-[4/5]">
-        <Image
-          src={rider.portrait.src}
-          alt={rider.portrait.alt}
-          fill
-          sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 82vw"
-          className="object-cover transition-transform duration-[1200ms] ease-racing group-hover:scale-[1.04]"
-        />
-        <div aria-hidden className="absolute inset-0 bg-card-fade" />
-        <span
-          aria-hidden
-          className="text-outline absolute right-5 top-3 font-display text-[6.5rem] font-extrabold italic leading-none text-bone/70 transition-colors duration-500 group-hover:text-racing md:text-[8rem]"
-        >
-          {number}
-        </span>
-      </div>
+    <article
+      className={cn(
+        "group relative flex items-center gap-5 border-b border-line py-4 transition-colors duration-500",
+        "md:h-full md:flex-col md:items-stretch md:gap-0 md:border md:bg-carbon md:p-6 md:hover:border-bone/30",
+        className,
+      )}
+    >
+      {rider.portrait && (
+        <div className="relative hidden aspect-[4/5] overflow-hidden md:mb-6 md:block">
+          <CoverImage image={rider.portrait} sizes="(min-width: 1024px) 22vw, 46vw" />
+        </div>
+      )}
 
-      <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.22em] text-racing">
-          {rider.championship?.name ?? site.labels.tbc}
-        </p>
-        <h3 className="mt-3 font-display uppercase leading-[0.9]">
-          <span className="block text-2xl font-semibold text-mist">{rider.firstName}</span>
-          <span className="block text-display-md font-extrabold text-bone">{rider.lastName}</span>
+      <p className="w-20 shrink-0 font-display text-4xl font-extrabold italic leading-none text-racing transition-colors duration-500 md:w-auto md:text-[5.5rem] md:text-bone/60 md:text-outline md:group-hover:text-racing">
+        <span className="sr-only">{rider.number ? "Race number " : ""}</span>
+        {numberLabel}
+      </p>
+
+      <div className="min-w-0 flex-1 md:mt-auto md:pt-12">
+        <h3 className="font-display uppercase leading-[0.92]">
+          <span className="block text-base font-semibold text-mist md:text-xl">{rider.firstName}</span>
+          <span className="block text-2xl font-extrabold text-bone md:text-display-sm">{rider.lastName}</span>
         </h3>
-        <dl className="mt-5 grid grid-cols-[2.5rem_1fr_1fr] gap-4 border-t border-bone/15 pt-4 font-mono text-[0.62rem] uppercase tracking-[0.12em]">
-          <div>
-            <dt className="text-steel">#</dt>
-            <dd className="mt-1 text-bone">{formatValue(rider.number)}</dd>
-          </div>
-          <div>
-            <dt className="text-steel">{site.labels.nationality}</dt>
-            <dd className="mt-1 text-bone">{formatCountry(rider.nationality)}</dd>
-          </div>
-          <div>
-            <dt className="text-steel">{site.labels.bike}</dt>
-            <dd className="mt-1 text-bone">{formatValue(rider.bike)}</dd>
-          </div>
-        </dl>
+        <p className="mt-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-steel md:mt-5 md:border-t md:border-line md:pt-4">
+          {rider.championship?.shortName ?? site.labels.tbc}
+          {isWildcard && <span className="text-racing"> · {site.labels.wildcard}</span>}
+        </p>
       </div>
 
       <span
         aria-hidden
-        className="absolute bottom-0 left-0 h-1 w-full origin-left scale-x-0 bg-racing transition-transform duration-700 ease-racing group-hover:scale-x-100"
+        className="absolute bottom-0 left-0 hidden h-1 w-full origin-left scale-x-0 bg-racing transition-transform duration-700 ease-racing group-hover:scale-x-100 md:block"
       />
     </article>
   );

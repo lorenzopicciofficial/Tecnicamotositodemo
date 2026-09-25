@@ -2,8 +2,8 @@
 
 > ⚠️ **Concept / demo non approvata dal cliente.**
 > Questo progetto è una proposta preparata autonomamente per Tecnica Moto Racing.
-> Tutti i contenuti (piloti, campionati, gare, risultati, news, partner, immagini) sono **placeholder**
-> e non rappresentano informazioni reali o verificate sul team.
+> Storia, programmi 2026, piloti, risultati e servizi provengono da **fonti pubbliche** e sono in attesa
+> di conferma dal team (vedi `docs/CONTENT_SOURCES.md`). Immagini, news, loghi partner e testi di tono sono **placeholder**.
 
 ## Obiettivo
 
@@ -39,8 +39,8 @@ components/
   sections/             Una sezione della homepage per file (Hero, Team, Racing, Riders, …)
   ui/                   Componenti riutilizzabili (Button, Container, SectionHeading, RiderCard,
                         RaceCard, NewsCard, PartnerLogo, Reveal, Ticker, DemoBadge, …)
-data/                   CONTENUTI: site, home (testi sezioni), team, championships,
-                        riders, races, news, partners, gallery
+data/                   CONTENUTI: site, home (testi sezioni), sources, team, people,
+                        championships, riders, races, services, news, partners, gallery
 lib/
   types.ts              Content model (vedi docs/CONTENT_MODEL.md)
   content.ts            Layer di accesso ai dati (unico punto da cambiare con un CMS)
@@ -81,12 +81,13 @@ npm run dev                  # http://localhost:3000
 | Colori, font, raggi, gradienti, animazioni | `app/globals.css` → blocco `@theme` e `:root` |
 | Testi e CTA delle sezioni | `data/home.ts` |
 | Menu, SEO, etichette UI | `data/site.ts` |
-| Piloti, campionati, gare, news, partner, gallery | file corrispondenti in `data/` |
+| Piloti, campionati, gare, servizi, news, partner, gallery | file corrispondenti in `data/` |
+| Prossimo round e risultati (dopo ogni gara) | `data/races.ts` — vedi `docs/CONTENT_MODEL.md` |
 | Immagini | sostituire i file in `public/images/` e aggiornare `src`/`alt`/dimensioni nei dati |
 | Ordine / presenza delle sezioni | `app/page.tsx` |
 | Nascondere i badge demo e abilitare l'indicizzazione | `data/site.ts` → `isDemo: false` |
 
-Convenzione dati: i campi da verificare sono `null` e vengono mostrati come **TBC**.
+Convenzioni dati: ogni record ha uno stato `verification` (`confirmed` / `public-source` / `placeholder`) e i `sourceIds` delle fonti; i campi incerti sono `null` e vengono mostrati come **TBC**.
 
 ## Deployment
 
@@ -97,7 +98,8 @@ Finché `isDemo` è `true`, il sito invia `noindex` e `robots.txt` blocca i craw
 ## Stato attuale
 
 - ✅ Documentazione iniziale in `docs/`
-- ✅ Homepage demo completa (10 sezioni), responsive mobile / tablet / desktop / wide
+- ✅ v0.2 "Tecnica Moto": storia reale, programmi e piloti 2026, highlight, next round, sezione *Race with us*
+- ✅ Homepage (11 sezioni), responsive da 375 px a desktop wide
 - ✅ Design system centralizzato, dati mock separati, SEO e accessibilità di base
 - ⏳ In attesa di feedback, brand e contenuti reali dal cliente — vedi `docs/CLIENT_QUESTIONS.md`
 - ⏳ Pagine interne non ancora realizzate (la navigazione punta ad ancore della homepage)

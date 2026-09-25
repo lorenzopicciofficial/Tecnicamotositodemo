@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import type { RaceResult } from "@/lib/types";
 
 // Parsing as UTC avoids ISO dates shifting by one day in western time zones.
 const toDate = (isoDate: string) => new Date(`${isoDate}T12:00:00Z`);
@@ -6,26 +7,22 @@ const toDate = (isoDate: string) => new Date(`${isoDate}T12:00:00Z`);
 const format = (isoDate: string, options: Intl.DateTimeFormatOptions) =>
   new Intl.DateTimeFormat(site.dateLocale, { timeZone: "UTC", ...options }).format(toDate(isoDate));
 
-export function formatDate(isoDate: string): string {
+export function formatDate(isoDate: string | null): string {
+  if (!isoDate) return site.labels.dateTbc;
   return format(isoDate, { day: "2-digit", month: "short", year: "numeric" });
 }
 
-/** "11–13 Sep 2026", or "30 Sep – 02 Oct 2026" across months. */
-export function formatDateRange(startIso: string, endIso: string): string {
+/** "04 Oct 2026", "02–04 Oct 2026" or "30 Sep – 02 Oct 2026". */
+export function formatDateRange(startIso: string | null, endIso: string | null): string {
+  if (!startIso) return site.labels.dateTbc;
+  if (!endIso || endIso === startIso) return formatDate(startIso);
+
   const start = toDate(startIso);
   const end = toDate(endIso);
   if (start.getUTCMonth() === end.getUTCMonth() && start.getUTCFullYear() === end.getUTCFullYear()) {
     return `${format(startIso, { day: "2-digit" })}–${formatDate(endIso)}`;
   }
   return `${format(startIso, { day: "2-digit", month: "short" })} – ${formatDate(endIso)}`;
-}
-
-/** Split parts for large typographic date displays. */
-export function getDateRangeParts(startIso: string, endIso: string): { days: string; monthYear: string } {
-  return {
-    days: `${format(startIso, { day: "2-digit" })}–${format(endIso, { day: "2-digit" })}`,
-    monthYear: format(endIso, { month: "short", year: "numeric" }),
-  };
 }
 
 export function formatRoundNumber(round: number | null): string {
@@ -36,8 +33,11 @@ export function formatRound(round: number | null): string {
   return `${site.labels.round} ${formatRoundNumber(round)}`;
 }
 
-export function formatPosition(position: number | null): string {
-  return position === null ? site.labels.tbc : `P${position}`;
+/** "P2", or the outcome code (DNS, DNF…) for non-classified results. */
+export function formatResult(result: Pick<RaceResult, "position" | "outcome">): string {
+  const outcomeLabel = site.labels.resultOutcome[result.outcome];
+  if (outcomeLabel) return outcomeLabel;
+  return result.position === null ? site.labels.tbc : `P${result.position}`;
 }
 
 export function formatValue(value: string | number | null | undefined): string {
@@ -47,4 +47,10 @@ export function formatValue(value: string | number | null | undefined): string {
 export function formatCountry(countryCode: string | null): string {
   if (!countryCode) return site.labels.tbc;
   return new Intl.DisplayNames([site.dateLocale], { type: "region" }).of(countryCode) ?? countryCode;
+}
+
+/** Falls back to the contact section when no address is available. */
+export function mailto(address: string | null, subject?: string): string {
+  if (!address) return "#contact";
+  return subject ? `mailto:${address}?subject=${encodeURIComponent(subject)}` : `mailto:${address}`;
 }

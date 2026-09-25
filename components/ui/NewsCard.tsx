@@ -45,7 +45,11 @@ export function NewsCard({ article, variant = "compact", className }: NewsCardPr
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.68rem] uppercase tracking-[0.2em] text-ink/60">
             <span className="text-racing-deep">{site.labels.newsCategory[article.category]}</span>
             <span aria-hidden className={cn("h-px w-6 bg-ink/25", !isFeatured && "hidden sm:block")} />
-            <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+            {article.publishedAt ? (
+              <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+            ) : (
+              <span>{site.labels.demoContent}</span>
+            )}
           </p>
           <h3
             className={cn(

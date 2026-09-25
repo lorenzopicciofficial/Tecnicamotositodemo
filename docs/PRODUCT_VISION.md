@@ -2,53 +2,52 @@
 
 ## Obiettivo del nuovo sito
 
-Rappresentare Tecnica Moto Racing come un **team motorsport internazionale e professionale**, al livello reale dell'attività sportiva.
+Presentare Tecnica Moto Racing come quello che è: **un team motociclistico italiano che corre dal 2004**, competente sul piano tecnico e radicato nel paddock. E, allo stesso tempo, come una squadra che **aiuta altri piloti a correre**.
 
-In 5 secondi un visitatore deve capire:
-1. che si tratta di un team racing (non di un'officina o di un'azienda generica);
-2. che il team è professionale, strutturato e competitivo;
-3. dove e con chi corre;
-4. come seguirlo, sostenerlo o contattarlo.
+In pochi secondi il visitatore deve capire:
+1. che è un team racing vero, con storia e programmi attuali;
+2. dove corre nel 2026, con quali piloti e con quali risultati;
+3. che può correre con il team (assistenza, noleggio, setup, coaching);
+4. come contattare il team o diventarne partner.
+
+## Posizionamento
+
+**Racing since 2004. Built in the paddock.**
+
+La credibilità nasce dall'attività reale (anni, programmi, risultati, persone), non da slogan. Il tono è breve, fattuale e sicuro.
+
+Da evitare: "driven by passion", "engineering excellence", "born to race" e superlativi non dimostrabili.
 
 ## Target principali
 
-| Target | Cosa cerca | Cosa deve trovare |
+| Target | Cosa cerca | Cosa trova |
 |---|---|---|
-| **Sponsor e partner (attuali e potenziali)** | Visibilità, serietà, pubblico | Sezione partner curata, identità premium, contatto commerciale diretto |
-| **Appassionati e fan** | Piloti, risultati, prossime gare, foto | Race weekend, rider card, news, gallery, social |
-| **Media e stampa** | Informazioni rapide e affidabili, materiale | News, schede piloti, contatti media, (futuro) press kit |
-| **Piloti e talenti** | Opportunità, struttura del team | Storia, metodo di lavoro, contatti |
-| **Organizzatori / federazioni / costruttori** | Credibilità del team | Campionati, storia, struttura |
+| **Piloti e aspiranti piloti** | Supporto per correre, noleggio, crescita | *Race with us*, prova sportiva (risultati, piloti), contatto |
+| **Sponsor e partner** | Visibilità, serietà, continuità | Storia dal 2004, programmi, sezione partner, *Partner with us* |
+| **Appassionati, famiglie dei piloti** | Piloti, risultati, prossime gare | Roster, highlight, next round, news |
+| **Media e organizzatori** | Informazioni affidabili | Programmi, piloti, contatti |
 
-> Priorità ipotizzata: sponsor e fan. Da confermare col cliente.
+## Due anime, una identità
 
-## Messaggio del brand (proposta)
+| Racing team | Race with us |
+|---|---|
+| Programmi 2026, piloti, risultati, calendario | Assistenza in pista, noleggio, setup, coaching |
+| Dimostra competenza | Converte la competenza in servizio |
 
-**Italian racing precision.** Un team che unisce passione italiana, metodo tecnico e spirito competitivo.
-
-Pilastri del messaggio:
-- **Competizione** — si corre per il risultato.
-- **Tecnica** — il nome stesso del team: ingegneria, dati, preparazione.
-- **Persone** — piloti, tecnici, meccanici come squadra.
-- **Identità italiana** — sobria, elegante, mai folkloristica.
-
-Tono di voce: diretto, sicuro, asciutto. Frasi brevi. Niente superlativi non dimostrabili.
+La sezione servizi fa parte dell'identità racing: stesso linguaggio visivo, niente estetica da agenzia di consulenza.
 
 ## Principi UX
 
-1. **Visual first** — le immagini raccontano il racing; il testo accompagna.
-2. **Gerarchia chiara** — un messaggio forte per sezione, una CTA primaria per schermata.
-3. **Informazione racing sempre aggiornata** — prossima gara e ultimo risultato ben visibili.
-4. **Mobile nativo** — il mobile ha layout pensati (scroll orizzontali, card impilate), non ridotti.
-5. **Performance come qualità del brand** — un sito lento contraddice "velocità".
-6. **Accessibilità di base** — contrasto, focus visibile, alt text, rispetto di `prefers-reduced-motion`.
-7. **Aggiornabilità** — contenuti separati dal codice, pronti per un CMS.
+1. **I fatti prima degli aggettivi**: anno, round, posizione, numero di gara.
+2. **Photography first** quando arriveranno le foto: i componenti sono già predisposti.
+3. **Informazione racing attuale sempre visibile**: prossimo round e ultimo highlight già nell'hero.
+4. **Mobile pensato**: roster compatto, timeline a due colonne, calendario leggibile.
+5. **Aggiornabilità**: un dato si modifica in un solo file.
+6. **Trasparenza**: i contenuti demo sono dichiarati.
 
-## Priorità del progetto
+## Priorità
 
-1. Homepage demo molto convincente.
-2. Design system centralizzato e facilmente modificabile.
-3. Modello dati pulito (base per CMS futuro).
-4. Architettura componenti riutilizzabile per le pagine interne.
-5. SEO e qualità tecnica di base.
-6. Pagine interne (solo dopo feedback).
+1. Homepage autentica e convincente.
+2. Dati reali strutturati e tracciati per fonte.
+3. Base architetturale pronta per foto reali e CMS.
+4. Pagine interne solo dopo il feedback.

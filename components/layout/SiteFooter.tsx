@@ -7,11 +7,13 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
 import { TricolorStripe } from "@/components/ui/TricolorStripe";
 import { home } from "@/data/home";
 import { site } from "@/data/site";
+import { cn } from "@/lib/cn";
 import { getTeam } from "@/lib/content";
+import { mailto } from "@/lib/format";
 
-function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
+function FooterColumn({ title, children, className }: { title: string; children: ReactNode; className?: string }) {
   return (
-    <div>
+    <div className={className}>
       <h2 className="font-mono text-[0.68rem] uppercase tracking-[0.24em] text-steel">{title}</h2>
       <ul className="mt-5 flex flex-col gap-3">{children}</ul>
     </div>
@@ -23,9 +25,9 @@ const linkClass = "text-sm text-mist transition-colors duration-300 hover:text-b
 export function SiteFooter() {
   const team = getTeam();
   const labels = home.footer;
-  const contacts = (Object.keys(team.contacts) as (keyof typeof team.contacts)[])
-    .map((key) => ({ key, label: labels.contactLabels[key], email: team.contacts[key] }))
-    .filter((contact): contact is typeof contact & { email: string } => contact.email !== null);
+  const location = team.location.showFullAddress
+    ? team.location.fullAddress
+    : [team.location.city, team.location.country].filter(Boolean).join(", ");
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-ink">
@@ -33,7 +35,10 @@ export function SiteFooter() {
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Logo />
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-steel">{team.tagline}</p>
+            <p className="mt-6 max-w-sm font-display text-xl font-semibold uppercase text-bone">
+              {home.hero.positioning.lead} <span className="text-racing">{home.hero.positioning.emphasis}</span>.
+            </p>
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-steel">{team.descriptor}.</p>
             <SocialLinks links={team.socials} className="mt-8 text-bone" />
           </div>
 
@@ -48,15 +53,21 @@ export function SiteFooter() {
               ))}
             </FooterColumn>
 
-            <FooterColumn title={labels.contactTitle}>
-              {contacts.map((contact) => (
-                <li key={contact.key}>
-                  <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-steel">{contact.label}</span>
-                  <a href={`mailto:${contact.email}`} className={linkClass}>
-                    {contact.email}
+            <FooterColumn title={labels.contactTitle} className="col-span-2 sm:col-span-1">
+              {team.contacts.general && (
+                <li>
+                  <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-steel">{site.labels.email}</span>
+                  <a href={mailto(team.contacts.general)} className={cn(linkClass, "break-words")}>
+                    {team.contacts.general}
                   </a>
                 </li>
-              ))}
+              )}
+              {location && (
+                <li>
+                  <span className="block font-mono text-[0.65rem] uppercase tracking-[0.2em] text-steel">{site.labels.location}</span>
+                  <span className="text-sm text-mist">{location}</span>
+                </li>
+              )}
             </FooterColumn>
 
             <FooterColumn title={labels.legalTitle}>

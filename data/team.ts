@@ -1,78 +1,81 @@
 import type { Team } from "@/lib/types";
 
 /**
- * DEMO DATA — generic copy only. No facts about the team have been verified:
- * history, founding year, base city and contacts must come from the client.
+ * Team identity. History and contacts come from public sources (see data/sources.ts)
+ * and still need confirmation from the team. Images are placeholders.
  */
 export const team: Team = {
   name: "Tecnica Moto Racing",
   shortName: "TMR",
   descriptor: "Italian motorcycle racing team",
-  headline: "Engineered to race. Driven by Italian passion.",
-  tagline:
-    "Technical precision, a competitive mindset and a team that works as one — from the workshop to the chequered flag.",
+  foundedYear: 2004,
   intro: [
-    "Placeholder introduction. This paragraph will tell who the team is, where it comes from and what drives it on every race weekend.",
-    "A second short paragraph can describe the team's method: preparation in the workshop, data-driven decisions at the track and the people behind every result.",
+    "Tecnica Moto Racing has been racing since 2004 — first as Mototecnica Racing Team, then under the Tecnica Moto name.",
+    "Over the years the team has competed across national trophies and championships, preparing bikes, supporting riders at the track and bringing new riders into racing.",
   ],
-  pillars: [
+  history: [
     {
-      title: "Competition",
-      description: "Every session is approached with one goal: getting the most out of rider and bike.",
+      yearLabel: "2004",
+      title: "Mototecnica Racing Team",
+      description: "The racing activity starts under its original name.",
+      verification: "public-source",
+      sourceIds: ["tecnica-moto-site"],
     },
     {
-      title: "Engineering",
-      description: "Preparation, data and continuous development are part of the team's name.",
+      yearLabel: "c. 2008",
+      title: "Tecnica Moto",
+      description: "The structure continues under the Tecnica Moto name, with Andrea Zappa moving from riding to team management.",
+      verification: "public-source",
+      sourceIds: ["tecnica-moto-site"],
     },
     {
-      title: "People",
-      description: "Riders, technicians and mechanics working as a single racing unit.",
-    },
-    {
-      title: "Italian identity",
-      description: "A racing culture made of craft, attention to detail and passion for the sport.",
+      yearLabel: "2026",
+      title: "Two national programs",
+      description: "Aprilia RS 457 Trophy and Suzuki GSX-8R Cup.",
+      verification: "public-source",
+      sourceIds: ["aprilia-rs457-trophy", "civ", "suzuki-press"],
     },
   ],
   facts: [
-    { label: "Founded", value: null },
-    { label: "Base", value: "Italy" },
+    { label: "Racing since", value: "2004" },
+    { label: "Location", value: "Capiago Intimiano, Italy" },
     { label: "Discipline", value: "Motorcycle racing" },
   ],
-  foundedYear: null,
-  basedIn: null,
+  location: {
+    city: "Capiago Intimiano",
+    country: "Italy",
+    fullAddress: "Via Cacciatori delle Alpi 1A, Capiago Intimiano, Italy",
+    showFullAddress: false,
+  },
   images: {
     hero: {
       src: "/images/hero/hero-main.svg",
-      alt: "Placeholder: racing motorcycle at speed on track at sunset",
+      alt: "Placeholder: Tecnica Moto Racing bike on track",
       width: 2400,
       height: 1350,
+      objectPosition: "70% center",
       isPlaceholder: true,
     },
     primary: {
       src: "/images/team/team-garage.svg",
-      alt: "Placeholder: the team garage during a race weekend",
+      alt: "Placeholder: the Tecnica Moto Racing garage during a race weekend",
       width: 1600,
       height: 2000,
       isPlaceholder: true,
     },
     secondary: {
       src: "/images/team/team-detail.svg",
-      alt: "Placeholder: close-up of a racing brake disc and caliper",
+      alt: "Placeholder: brake disc and caliper detail",
       width: 1600,
       height: 1200,
       isPlaceholder: true,
     },
   },
-  // PLACEHOLDER: example.com addresses are reserved placeholders, replace with real contacts.
   contacts: {
-    general: "info@example.com",
-    partnerships: "partners@example.com",
-    media: "media@example.com",
+    general: "info@tecnicamotoracing.it",
+    partnerships: null,
+    media: null,
   },
-  socials: [
-    { platform: "instagram", label: "Instagram", url: null },
-    { platform: "facebook", label: "Facebook", url: null },
-    { platform: "youtube", label: "YouTube", url: null },
-    { platform: "tiktok", label: "TikTok", url: null },
-  ],
+  // Add official profiles here once confirmed by the team.
+  socials: [],
 };

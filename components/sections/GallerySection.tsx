@@ -1,9 +1,12 @@
-import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { CoverImage } from "@/components/ui/CoverImage";
+import { DemoBadge } from "@/components/ui/DemoBadge";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { home } from "@/data/home";
+import { site } from "@/data/site";
+import { hasPlaceholders } from "@/lib/content";
 import { cn } from "@/lib/cn";
 import type { GalleryItem, GalleryLayout } from "@/lib/types";
 
@@ -35,9 +38,12 @@ export function GallerySection({ items }: GallerySectionProps) {
             eyebrow={copy.eyebrow}
             title={copy.title}
             action={
-              <Button href={copy.cta.href} variant="ghost">
-                {copy.cta.label}
-              </Button>
+              <div className="flex flex-wrap items-center gap-6">
+                {hasPlaceholders(items) && <DemoBadge label={site.labels.placeholderImages} className="text-bone" />}
+                <Button href={copy.cta.href} variant="ghost">
+                  {copy.cta.label}
+                </Button>
+              </div>
             }
           />
         </Reveal>
@@ -55,12 +61,10 @@ export function GallerySection({ items }: GallerySectionProps) {
           >
             <Reveal delay={(index % 3) * 90} className="h-full">
               <figure className="group relative h-full overflow-hidden bg-ink">
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
+                <CoverImage
+                  image={item.image}
                   sizes={sizes[item.layout]}
-                  className="object-cover transition-transform duration-[1400ms] ease-racing group-hover:scale-[1.05]"
+                  className="transition-transform duration-[1400ms] ease-racing group-hover:scale-[1.05]"
                 />
                 {item.caption && (
                   <figcaption className="absolute inset-x-0 bottom-0 bg-card-fade p-5 pt-16 font-mono text-[0.65rem] uppercase tracking-[0.2em] text-bone transition-opacity duration-500 lg:opacity-0 lg:group-hover:opacity-100">

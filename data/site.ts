@@ -12,21 +12,21 @@ export const site = {
 
   /** Shows demo markers and blocks search engine indexing. Set to false only for production. */
   isDemo: true,
-  demoNotice: "Concept demo · Content to be confirmed",
+  demoNotice: "Concept demo · Not an official website",
 
   seo: {
-    title: "Tecnica Moto Racing — Italian Motorcycle Racing Team",
+    title: "Tecnica Moto Racing — Italian motorcycle racing team since 2004",
     titleTemplate: "%s — Tecnica Moto Racing",
-    // PLACEHOLDER: final description to be written with the team.
     description:
-      "Tecnica Moto Racing is an Italian motorcycle racing team. Discover the team, the riders, the championships and the latest news from the paddock.",
-    ogImageAlt: "Tecnica Moto Racing — Italian Motorcycle Racing Team",
+      "Tecnica Moto Racing is an Italian motorcycle racing team, racing since 2004. 2026 programs: Aprilia RS 457 Trophy and Suzuki GSX-8R Cup. Race support, bike rental, technical setup and rider coaching.",
+    ogImageAlt: "Tecnica Moto Racing — Racing since 2004",
   },
 
   navigation: [
     { label: "Team", href: "/#team" },
     { label: "Racing", href: "/#racing" },
     { label: "Riders", href: "/#riders" },
+    { label: "Services", href: "/#services" },
     { label: "News", href: "/#news" },
     { label: "Partners", href: "/#partners" },
   ] satisfies NavigationItem[],
@@ -38,45 +38,40 @@ export const site = {
     { label: "Cookie policy", href: "#" },
   ] satisfies NavigationItem[],
 
-  // PLACEHOLDER: company name, VAT number and registered office to be provided.
+  // PLACEHOLDER: company name and VAT number to be provided by the team.
   companyDetails: null as string | null,
 
   labels: {
     tbc: "TBC",
-    numberPlaceholder: "00",
     round: "Round",
     date: "Date",
-    circuit: "Circuit",
-    country: "Country",
     season: "Season",
-    category: "Category",
     bike: "Bike",
-    nationality: "Nationality",
-    championship: "Championship",
-    position: "Pos",
-    rider: "Rider",
-    session: "Session",
-    points: "Pts",
-    latestRace: "Latest race",
-    nextRace: "Next race",
-    upcoming: "Coming up",
-    demoContent: "Demo content",
-    mockData: "Mock data",
-    placeholderLogos: "Placeholder logos",
-    swipe: "Swipe",
     riders: "Riders",
+    nextRound: "Next round",
+    latestHighlight: "Race highlight",
+    completed: "Completed",
+    next: "Next",
+    dateTbc: "Date TBC",
+    wildcard: "Wildcard",
+    all: "All",
+    filterRiders: "Filter riders by championship",
+    alsoClassified: "Team results",
+    officialSite: "Official site",
+    demoContent: "Demo content",
+    demoArticles: "Demo articles",
+    placeholderLogos: "Placeholder logos",
+    placeholderImages: "Placeholder images",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNavigation: "Main navigation",
     skipToContent: "Skip to content",
     backToTop: "Back to top",
     scroll: "Scroll",
-    raceStatus: {
-      upcoming: "Upcoming",
-      completed: "Completed",
-      cancelled: "Cancelled",
-    },
-    resultStatus: {
+    location: "Location",
+    country: "Country",
+    email: "Email",
+    resultOutcome: {
       classified: "",
       dnf: "DNF",
       dns: "DNS",
@@ -84,9 +79,10 @@ export const site = {
     },
     newsCategory: {
       "race-report": "Race report",
-      team: "Team",
-      riders: "Riders",
-      partners: "Partners",
+      "team-news": "Team news",
+      "behind-the-scenes": "Behind the scenes",
+      technical: "Technical",
+      announcement: "Announcement",
     },
     partnerTier: {
       title: "Title partner",

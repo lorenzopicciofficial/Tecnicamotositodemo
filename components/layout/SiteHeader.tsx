@@ -71,7 +71,7 @@ export function SiteHeader({ navigation, cta, socials, contactEmail, labels }: S
           <Logo />
   
           <nav aria-label={labels.mainNavigation} className="hidden lg:block">
-            <ul className="flex items-center gap-8 xl:gap-10">
+            <ul className="flex items-center gap-6 xl:gap-10">
               {navigation.map((item) => (
                 <li key={item.href}>
                   <Link

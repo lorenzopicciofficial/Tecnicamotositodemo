@@ -45,7 +45,12 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 124, fontWeight: 800, lineHeight: 0.9, textTransform: "uppercase", letterSpacing: -2 }}>
             {team.name}
           </div>
-          <div style={{ marginTop: 28, width: 160, height: 10, background: colors.racing }} />
+          <div style={{ display: "flex", alignItems: "center", gap: 28, marginTop: 28 }}>
+            <div style={{ width: 120, height: 10, background: colors.racing }} />
+            <div style={{ fontSize: 40, fontWeight: 700, textTransform: "uppercase", letterSpacing: 2 }}>
+              {`Racing since ${team.foundedYear}`}
+            </div>
+          </div>
         </div>
       </div>
     ),

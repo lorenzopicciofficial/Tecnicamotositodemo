@@ -1,76 +1,86 @@
-import type { Race } from "@/lib/types";
+import type { ImageAsset, RaceEvent } from "@/lib/types";
 
 /**
- * MOCK DATA — not the team's real calendar.
- * Circuits, dates and rounds are fictitious; results are intentionally left
- * without positions (null → "TBC") to avoid inventing outcomes.
- * "Latest" and "next" race are derived from `status`, not from today's date,
- * so the demo renders the same regardless of when it is presented.
+ * 2026 race events. TIME-SENSITIVE: update `status` and `results` after each round.
+ * - The next round is the earliest "upcoming" event with a date (see lib/content.ts).
+ * - Highlights are the events with a `highlightOrder`.
+ * Aprilia rounds are numbered in the order of the published calendar; dates of the
+ * completed rounds were not collected and render as TBC.
  */
-const weekendImage = {
-  src: "/images/racing/race-weekend.svg",
-  alt: "Placeholder: starting grid at a race circuit",
+const trackImage: ImageAsset = {
+  src: "/images/racing/next-round.svg",
+  alt: "Placeholder: race track at sunset",
   width: 2400,
   height: 1350,
   isPlaceholder: true,
 };
 
-export const races: Race[] = [
-  {
-    id: "race-01",
-    championshipId: "championship-a",
-    round: null,
-    name: "Race Weekend A",
-    circuit: { name: "Circuit Name A", city: null, country: null },
-    startDate: "2026-09-11",
-    endDate: "2026-09-13",
-    status: "completed",
+const wetRaceImage: ImageAsset = {
+  src: "/images/racing/race-highlight.svg",
+  alt: "Placeholder: motorcycle at speed in the rain",
+  width: 2400,
+  height: 1350,
+  isPlaceholder: true,
+};
+
+const ITALY = "IT";
+
+const apriliaRound = (round: number, circuitName: string, overrides: Partial<RaceEvent> = {}): RaceEvent => ({
+  id: `aprilia-2026-r${round}`,
+  championshipId: "aprilia-rs457-2026",
+  season: 2026,
+  round,
+  circuit: { name: circuitName, city: null, country: ITALY },
+  startDate: null,
+  endDate: null,
+  status: "completed",
+  label: null,
+  conditions: null,
+  results: [],
+  highlightOrder: null,
+  image: trackImage,
+  verification: "public-source",
+  sourceIds: ["aprilia-rs457-trophy"],
+  ...overrides,
+});
+
+export const races: RaceEvent[] = [
+  apriliaRound(1, "Vallelunga", {
     results: [
-      { riderId: "rider-one", session: "Race 1", position: null, status: "classified", points: null },
-      { riderId: "rider-two", session: "Race 1", position: null, status: "classified", points: null },
-      { riderId: "rider-one", session: "Race 2", position: null, status: "classified", points: null },
-      { riderId: "rider-two", session: "Race 2", position: null, status: "classified", points: null },
+      { riderId: "andrea-benvenuti", session: null, position: 2, outcome: "classified", points: null },
+      { riderId: "nikolas-sgroi", session: null, position: 15, outcome: "classified", points: null },
+      { riderId: "riccardo-bianco", session: null, position: null, outcome: "dns", points: null },
     ],
-    image: weekendImage,
-    isPlaceholder: true,
-  },
-  {
-    id: "race-02",
-    championshipId: "championship-a",
-    round: null,
-    name: "Race Weekend B",
-    circuit: { name: "Circuit Name B", city: null, country: null },
-    startDate: "2026-10-09",
-    endDate: "2026-10-11",
+    highlightOrder: 2,
+    sourceIds: ["aprilia-rs457-trophy", "civ"],
+  }),
+  apriliaRound(2, "Mugello"),
+  apriliaRound(3, "Cremona"),
+  apriliaRound(4, "Mugello"),
+  apriliaRound(5, "Misano", {
+    startDate: "2026-10-04",
+    endDate: "2026-10-04",
     status: "upcoming",
-    results: [],
-    image: weekendImage,
-    isPlaceholder: true,
-  },
+    label: "Final round",
+  }),
   {
-    id: "race-03",
-    championshipId: "championship-b",
+    id: "suzuki-2026-misano",
+    championshipId: "suzuki-gsx8r-2026",
+    season: 2026,
     round: null,
-    name: "Race Weekend C",
-    circuit: { name: "Circuit Name C", city: null, country: null },
-    startDate: "2026-10-23",
-    endDate: "2026-10-25",
-    status: "upcoming",
-    results: [],
-    image: weekendImage,
-    isPlaceholder: true,
-  },
-  {
-    id: "race-04",
-    championshipId: "championship-a",
-    round: null,
-    name: "Race Weekend D",
-    circuit: { name: "Circuit Name D", city: null, country: null },
-    startDate: "2026-11-06",
-    endDate: "2026-11-08",
-    status: "upcoming",
-    results: [],
-    image: weekendImage,
-    isPlaceholder: true,
+    circuit: { name: "Misano", city: null, country: ITALY },
+    startDate: null,
+    endDate: null,
+    status: "completed",
+    label: null,
+    conditions: "Wet race",
+    results: [
+      { riderId: "marco-como", session: null, position: 1, outcome: "classified", points: null },
+      { riderId: "andrea-zappa-wildcard", session: null, position: 2, outcome: "classified", points: null },
+    ],
+    highlightOrder: 1,
+    image: wetRaceImage,
+    verification: "public-source",
+    sourceIds: ["suzuki-press"],
   },
 ];

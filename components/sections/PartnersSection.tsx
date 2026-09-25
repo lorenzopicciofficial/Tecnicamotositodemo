@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { home } from "@/data/home";
 import { site } from "@/data/site";
 import { cn } from "@/lib/cn";
+import { hasPlaceholders } from "@/lib/content";
 import type { Partner, PartnerTier } from "@/lib/types";
 
 type PartnersSectionProps = {
@@ -32,7 +33,11 @@ export function PartnersSection({ groups }: PartnersSectionProps) {
             eyebrow={copy.eyebrow}
             title={copy.title}
             intro={copy.intro}
-            action={<DemoBadge label={site.labels.placeholderLogos} className="text-bone" />}
+            action={
+              hasPlaceholders(groups.flatMap((group) => group.partners)) ? (
+                <DemoBadge label={site.labels.placeholderLogos} className="text-bone" />
+              ) : undefined
+            }
           />
         </Reveal>
 

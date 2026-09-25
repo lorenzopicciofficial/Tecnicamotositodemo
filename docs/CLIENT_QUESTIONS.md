@@ -1,55 +1,42 @@
 # Domande per Tecnica Moto Racing
 
-> Lista ordinata per priorità all'interno di ogni area. ⭐ = bloccante per la Demo v1.
+> Solo decisioni che cambiano design o implementazione. ⭐ = da chiarire al primo incontro.
 
-## 1. Branding
+## Branding
+1. ⭐ Esiste un manuale del brand? Ci sono file ufficiali del logo (SVG) e versioni alternative?
+2. Colori e font ufficiali: vincolanti o aperti a un'evoluzione?
 
-1. ⭐ Avete un logo vettoriale (SVG/AI/PDF) e un manuale di identità visiva?
-2. ⭐ Colori e font ufficiali: sono vincolanti o c'è apertura a un'evoluzione del brand?
-3. Come volete essere percepiti in una frase? (es. "team giovane e aggressivo", "struttura storica e tecnica")
-4. Quali siti di team (moto o auto) considerate un riferimento?
+## Fotografia
+3. ⭐ Potete fornire foto ad alta risoluzione del team, dei piloti (ritratti) e di Andrea Zappa?
+4. ⭐ Avete i diritti d'uso delle foto di gara? Collaborate con fotografi di riferimento?
 
-## 2. Contenuti
+## Racing
+5. ⭐ Quali campionati mostrare? Solo RS 457 Trophy e GSX-8R Cup, o anche l'attività storica (Pirelli Cup, IRC Cup…)?
+6. ⭐ I dati raccolti su piloti, numeri e risultati sono corretti? (vedi CONTENT_SOURCES.md)
+7. Risultati e calendario: aggiornamento manuale o collegamento a fonti ufficiali?
 
-5. ⭐ Lingue del sito: solo italiano, solo inglese, o entrambe?
-6. ⭐ Storia del team: anno di fondazione, tappe principali, risultati più importanti (verificabili).
-7. Chi è lo staff chiave da presentare (team manager, capotecnico…)?
-8. Avete testi già pronti (presentazione, comunicati) da riutilizzare?
+## Servizi
+8. ⭐ Quali servizi promuovere: assistenza in pista, noleggio, preparazione meccanica, setup elettronico, coaching?
+9. Per il noleggio: quali moto, per quali attività (gare, track day)?
+10. Prezzi visibili o solo su richiesta?
 
-## 3. Racing
+## Team
+11. Quali persone presentare? Andrea Zappa avrà un profilo dedicato? Mostriamo meccanici e tecnici?
+12. Qual è il ruolo di Elena Barolo da indicare sul sito?
 
-9. ⭐ In quali campionati e categorie correte nella stagione attuale? E in passato?
-10. ⭐ Calendario della stagione in corso (round, circuiti, date).
-11. Dove pubblicate oggi i risultati? Esiste una fonte ufficiale da cui prenderli?
-12. Con quale moto/costruttore correte?
+## Partner
+13. ⭐ Elenco dei partner attuali, loghi, livelli, link e obblighi di visibilità.
+14. Volete una CTA sponsorship con media kit?
 
-## 4. Piloti
+## News e media
+15. Pubblicherete news direttamente sul sito o siete più social-first?
+16. Gallery, video, integrazione Instagram/YouTube: cosa serve davvero?
+17. Profili social ufficiali da collegare?
 
-13. ⭐ Nomi, numeri di gara, nazionalità, categoria di ogni pilota.
-14. Foto ufficiali dei piloti (ritratto con e senza casco) e relativi diritti.
-15. Profili social dei piloti da collegare?
+## Contatti
+18. Canale preferito? Richieste separate per racing, servizi e sponsor?
+19. Quale località mostrare pubblicamente (sede operativa o legale)?
 
-## 5. Sponsor e partner
-
-16. ⭐ Elenco partner attuali con loghi vettoriali.
-17. ⭐ Ci sono obblighi contrattuali di visibilità (ordine, dimensioni, link)?
-18. Il sito deve servire a trovare **nuovi** sponsor? (pagina dedicata, media kit, contatto commerciale)
-
-## 6. Media
-
-19. ⭐ Avete un archivio foto/video professionale? Chi ne detiene i diritti?
-20. Avete un fotografo di riferimento per i weekend di gara?
-21. Canali social attivi e relativi link.
-
-## 7. Funzionalità
-
-22. Serve un form di contatto? A quali indirizzi devono arrivare le richieste (generale / sponsor / media)?
-23. Interesse per: newsletter, shop/merchandising, area media con download, live timing/link esterni?
-24. Dati societari da mostrare (ragione sociale, P.IVA, sede legale) e pagine legali.
-
-## 8. Gestione futura del sito
-
-25. ⭐ Chi aggiornerà news, risultati e foto? Con quale frequenza?
-26. Dominio, hosting ed email attuali: chi li gestisce e ci sono vincoli?
-27. Tempistiche desiderate: c'è una data obiettivo (inizio stagione, presentazione team)?
-28. Budget indicativo e modalità (progetto una tantum, manutenzione continuativa)?
+## Lingua e gestione
+20. ⭐ Solo italiano, italiano + inglese? Lingua predefinita?
+21. ⭐ Chi aggiornerà il sito e con che frequenza? Serve un CMS?

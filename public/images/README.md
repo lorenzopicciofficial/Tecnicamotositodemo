@@ -1,7 +1,9 @@
 # Images
 
-All files in this folder are **placeholders** (abstract SVGs labelled "PLACEHOLDER").
-Replace them with official material once provided by the team.
+Photos (`.jpg`) are archive images from the team's current website: low resolution (max 1024 px)
+and not yet cleared for public use. Replace them with the original files when available.
+`team/andrea-zappa.svg` is still a placeholder. Brand and partner logos come from the team's site
+(see docs/CONTENT_SOURCES.md).
 
 | Folder | Used by | Recommended format |
 |---|---|---|

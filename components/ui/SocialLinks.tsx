@@ -21,7 +21,7 @@ export function SocialLinks({ links, className }: SocialLinksProps) {
               aria-label={link.label}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex size-11 items-center justify-center border border-current/20 transition-colors duration-300 hover:border-racing hover:bg-racing hover:text-white"
+              className="flex size-11 items-center justify-center border border-current/20 transition-colors duration-300 hover:border-racing hover:bg-racing hover:text-ink"
             >
               <Icon className="size-[1.125rem]" />
             </a>

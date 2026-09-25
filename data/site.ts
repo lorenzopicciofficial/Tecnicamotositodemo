@@ -85,9 +85,9 @@ export const site = {
       announcement: "Announcement",
     },
     partnerTier: {
-      title: "Title partner",
+      title: "Main sponsor",
       premium: "Premium partners",
-      official: "Official partners",
+      official: "Sponsors",
       technical: "Technical partners",
     },
   },

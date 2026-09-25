@@ -34,7 +34,7 @@ export function SiteFooter() {
       <Container className="pt-20 pb-10 md:pt-28">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Logo />
+            <Logo size="lg" />
             <p className="mt-6 max-w-sm font-display text-xl font-semibold uppercase text-bone">
               {home.hero.positioning.lead} <span className="text-racing">{home.hero.positioning.emphasis}</span>.
             </p>

@@ -4,15 +4,15 @@
 
 ## Branding
 1. ⭐ Esiste un manuale del brand? Ci sono file ufficiali del logo (SVG) e versioni alternative?
-2. Colori e font ufficiali: vincolanti o aperti a un'evoluzione?
+2. L'arancione `#FA6800` + nero del sito attuale è il colore ufficiale? È vincolante o aperto a un'evoluzione? Font ufficiali?
 
 ## Fotografia
 3. ⭐ Potete fornire foto ad alta risoluzione del team, dei piloti (ritratti) e di Andrea Zappa?
-4. ⭐ Avete i diritti d'uso delle foto di gara? Collaborate con fotografi di riferimento?
+4. ⭐ Possiamo usare sul nuovo sito le foto già pubblicate sul vostro sito? Avete gli originali ad alta risoluzione e i diritti (fotografi, es. Davide Sponselli)?
 
 ## Racing
 5. ⭐ Quali campionati mostrare? Solo RS 457 Trophy e GSX-8R Cup, o anche l'attività storica (Pirelli Cup, IRC Cup…)?
-6. ⭐ I dati raccolti su piloti, numeri e risultati sono corretti? (vedi CONTENT_SOURCES.md)
+6. ⭐ I dati raccolti su piloti, numeri e risultati sono corretti? In particolare: la doppietta Como–Zappa a Misano è del 2026? (vedi CONTENT_SOURCES.md)
 7. Risultati e calendario: aggiornamento manuale o collegamento a fonti ufficiali?
 
 ## Servizi
@@ -25,7 +25,8 @@
 12. Qual è il ruolo di Elena Barolo da indicare sul sito?
 
 ## Partner
-13. ⭐ Elenco dei partner attuali, loghi, livelli, link e obblighi di visibilità.
+13. ⭐ L'elenco sponsor del sito attuale è aggiornato? Nome corretto: Nastrificio **Nassi** o **Assi**? Saselli è ancora sponsor? Ci sono livelli e obblighi di visibilità?
+13b. ⭐ Potete fornirci i loghi vettoriali degli sponsor e del team? Quelli attuali sono a bassa risoluzione.
 14. Volete una CTA sponsorship con media kit?
 
 ## News e media

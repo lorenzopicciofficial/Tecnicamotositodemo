@@ -3,7 +3,8 @@
 > ⚠️ **Concept / demo non approvata dal cliente.**
 > Questo progetto è una proposta preparata autonomamente per Tecnica Moto Racing.
 > Storia, programmi 2026, piloti, risultati e servizi provengono da **fonti pubbliche** e sono in attesa
-> di conferma dal team (vedi `docs/CONTENT_SOURCES.md`). Immagini, news, loghi partner e testi di tono sono **placeholder**.
+> di conferma dal team (vedi `docs/CONTENT_SOURCES.md`). Logo, colori, sponsor e foto d'archivio sono presi dal sito
+> attuale del team (uso limitato alla demo privata). News e testi di tono sono **placeholder**.
 
 ## Obiettivo
 

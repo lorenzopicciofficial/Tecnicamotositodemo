@@ -21,8 +21,10 @@
   --color-bone: #f3f1ec;
   --color-paper: #e7e4dd;
 
-  --color-racing: #e3161b;
-  --color-racing-deep: #a80f14;
+  /* Team colours from the current Tecnica Moto website and logo: orange #FA6800 + black.
+     White text on this orange fails WCAG AA: use ink (black) text on orange surfaces. */
+  --color-racing: #fa6800;
+  --color-racing-deep: #b84c00;
 
   --color-flag-green: #009246;
   --color-flag-white: #f4f5f0;
@@ -164,7 +166,7 @@
 
   ::selection {
     background-color: var(--color-racing);
-    color: var(--color-white);
+    color: var(--color-ink);
   }
 
   :focus-visible {

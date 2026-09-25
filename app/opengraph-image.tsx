@@ -11,7 +11,7 @@ const colors = {
   ink: "#0b0b0c",
   bone: "#f3f1ec",
   steel: "#8b9099",
-  racing: "#e3161b",
+  racing: "#fa6800",
 };
 
 export default function OpengraphImage() {
@@ -27,7 +27,7 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: `linear-gradient(135deg, #1a1c20 0%, ${colors.ink} 55%, #2a1512 100%)`,
+          background: `linear-gradient(135deg, #1a1c20 0%, ${colors.ink} 55%, #2b1a0c 100%)`,
           color: colors.bone,
         }}
       >

@@ -17,7 +17,7 @@ type PartnersSectionProps = {
 const gridClass: Record<PartnerTier, string> = {
   title: "grid-cols-1",
   premium: "sm:grid-cols-2",
-  official: "grid-cols-2 md:grid-cols-3",
+  official: "grid-cols-2 md:grid-cols-4 lg:grid-cols-7 max-md:[&>li:last-child:nth-child(odd)]:col-span-2",
   technical: "grid-cols-2 md:grid-cols-4",
 };
 
@@ -61,14 +61,14 @@ export function PartnersSection({ groups }: PartnersSectionProps) {
 
         <Reveal className="mt-16 md:mt-24">
           <div className="clip-corner relative isolate grid gap-8 overflow-hidden bg-racing p-8 md:p-12 lg:grid-cols-12 lg:items-center lg:p-16">
-            <div aria-hidden className="absolute inset-y-0 -right-16 -z-10 flex gap-6 opacity-20">
+            <div aria-hidden className="absolute inset-y-0 -right-16 -z-10 hidden gap-6 opacity-20 md:flex">
               {[0, 1, 2].map((stripe) => (
-                <span key={stripe} className="h-full w-16 -skew-x-[20deg] bg-white md:w-24" />
+                <span key={stripe} className="h-full w-16 -skew-x-[20deg] bg-ink md:w-24" />
               ))}
             </div>
             <div className="lg:col-span-8">
-              <h3 className="font-display text-display-lg font-extrabold uppercase text-white">{copy.becomePartner.title}</h3>
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-white/85 md:text-lg">{copy.becomePartner.text}</p>
+              <h3 className="font-display text-display-lg font-extrabold uppercase text-ink">{copy.becomePartner.title}</h3>
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-ink/80 md:text-lg">{copy.becomePartner.text}</p>
             </div>
             <div className="lg:col-span-4 lg:justify-self-end">
               <Button href={copy.becomePartner.cta.href} variant="inverse">

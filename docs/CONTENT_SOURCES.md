@@ -34,6 +34,11 @@
 | Email info@tecnicamotoracing.it | `data/team.ts` | `tecnica-moto-site` |
 | Sede: Via Cacciatori delle Alpi 1A, Capiago Intimiano | `data/team.ts` (mostrata solo la città) | comunicazioni pubbliche del team |
 | Riferimenti passati a Pirelli Cup e IRC Cup | `data/championships.ts` (inattivi, non mostrati) | `tecnica-moto-site` |
+| Sponsor: Nastrificio Nassi (principale), GI.PI.OM, Melotti Racing, GIVI, Mafalda, Moto Club Desio, Manzoni, Retissima | `data/partners.ts` | box "Sponsor" di `tecnica-moto-site` |
+| Loghi sponsor | `public/images/partners/` | file pubblicati su `tecnica-moto-site/images/sponsor/`; Melotti da melottiracing.com |
+| Logo del team | `public/images/brand/` | `tecnica-moto-site/images/logo2016.png`; versione chiara derivata |
+| Colori del team: arancione `#FA6800` + nero | `app/globals.css` | header e box del sito attuale, logo |
+| 18 foto d'archivio (hero, team, programmi, servizi, news, gallery, sfondi) | `public/images/**/*.jpg`, credito `TEAM_PHOTO_CREDIT` | homepage di `tecnica-moto-site` (`/public/homepage/…`) |
 
 ## Dedotti o impostati dallo sviluppatore
 
@@ -46,13 +51,21 @@
 
 ## Contenuti placeholder (nessuna fonte)
 
-- Tutte le immagini (`public/images/**`, etichettate "PLACEHOLDER").
+- Ritratto di Andrea Zappa (`team/andrea-zappa.svg`): nelle foto disponibili non è identificabile con certezza.
 - Articoli news: i titoli si riferiscono a risultati reali, ma gli articoli non esistono.
-- Loghi partner: generici "Partner logo 0X".
 - Testi di tono (headline, intro delle sezioni): proposte da validare.
+
+## Da verificare
+
+- **Nastrificio Nassi / Assi**: dal logo si legge "NASSI", ma il sito usa "Nastrificio Assi" come testo alternativo.
+- **Saselli**: presente nel codice del sito attuale (`saselli.png`, oggi 404) ma non nel box sponsor visibile: non incluso.
+- **Risultato Misano GSX-8R**: sul sito del team la news in evidenza riguarda "Primo Round a Misano della Suzuki GSX-8R CUP, 4–6 aprile **2025**" (vittoria di Agazzi). Va confermato che P1 Como / P2 Zappa si riferisca davvero alla stagione **2026**.
+- I loghi sono file a bassa risoluzione (circa 100 px): servono i vettoriali dagli sponsor.
+- **Foto**: sono d'archivio, di stagioni diverse (circa 2018–2025) e al massimo 1024 px. Non raffigurano gli eventi 2026 citati accanto (le didascalie e gli alt text non lo affermano). La foto della card Suzuki è dello schieramento GSX-8R Cup di Misano 2025; quella della card Aprilia mostra un'Aprilia nel box, non necessariamente una RS 457.
+- **Diritti delle foto**: appartengono al team o ai suoi fotografi (sul sito compare "© Davide Sponselli"). Uso ammesso per la demo privata; da autorizzare prima di qualsiasi pubblicazione.
 
 ## Non utilizzati di proposito
 
 - Numeri di telefono personali.
 - Classifiche, punti, titoli: non verificati.
-- Immagini editoriali di terzi: problemi di diritti.
+- Immagini editoriali di terzi (testate, fotografi esterni): problemi di diritti.

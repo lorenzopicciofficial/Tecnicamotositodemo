@@ -59,6 +59,8 @@ export type HistoryMilestone = Sourced & {
 
 export type Team = {
   name: string;
+  /** Official logo: `light` for dark backgrounds, `dark` for light ones. */
+  logo: { light: ImageAsset; dark: ImageAsset } | null;
   shortName: string;
   descriptor: string;
   foundedYear: number;

@@ -1,3 +1,4 @@
+import { TEAM_PHOTO_CREDIT } from "@/data/sources";
 import type { ImageAsset, RaceEvent } from "@/lib/types";
 
 /**
@@ -7,20 +8,22 @@ import type { ImageAsset, RaceEvent } from "@/lib/types";
  * Aprilia rounds are numbered in the order of the published calendar; dates of the
  * completed rounds were not collected and render as TBC.
  */
+// Archive photos used as atmosphere: they do not depict the specific events below.
 const trackImage: ImageAsset = {
-  src: "/images/racing/next-round.svg",
-  alt: "Placeholder: race track at sunset",
-  width: 2400,
-  height: 1350,
-  isPlaceholder: true,
+  src: "/images/racing/next-round.jpg",
+  alt: "Tecnica Moto Racing rider exiting a corner over the kerb",
+  width: 1024,
+  height: 682,
+  objectPosition: "60% center",
+  credit: TEAM_PHOTO_CREDIT,
 };
 
-const wetRaceImage: ImageAsset = {
-  src: "/images/racing/race-highlight.svg",
-  alt: "Placeholder: motorcycle at speed in the rain",
-  width: 2400,
-  height: 1350,
-  isPlaceholder: true,
+const packImage: ImageAsset = {
+  src: "/images/racing/race-highlight.jpg",
+  alt: "A group of riders racing through a corner",
+  width: 1024,
+  height: 681,
+  credit: TEAM_PHOTO_CREDIT,
 };
 
 const ITALY = "IT";
@@ -79,7 +82,7 @@ export const races: RaceEvent[] = [
       { riderId: "andrea-zappa-wildcard", session: null, position: 2, outcome: "classified", points: null },
     ],
     highlightOrder: 1,
-    image: wetRaceImage,
+    image: packImage,
     verification: "public-source",
     sourceIds: ["suzuki-press"],
   },

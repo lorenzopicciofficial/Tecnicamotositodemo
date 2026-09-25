@@ -36,7 +36,7 @@ export function NewsCard({ article, variant = "compact", className }: NewsCardPr
             sizes={isFeatured ? "(min-width: 1024px) 58vw, 100vw" : "(min-width: 1280px) 16vw, (min-width: 1024px) 36vw, (min-width: 640px) 40vw, 34vw"}
             className="object-cover transition-transform duration-[1200ms] ease-racing group-hover:scale-[1.04]"
           />
-          <span className="absolute right-0 top-0 flex size-11 items-center justify-center bg-racing text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+          <span className="absolute right-0 top-0 flex size-11 items-center justify-center bg-racing text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100">
             <ArrowUpRightIcon className="size-5" />
           </span>
         </div>

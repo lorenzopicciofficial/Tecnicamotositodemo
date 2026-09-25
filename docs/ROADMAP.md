@@ -15,6 +15,11 @@ Setup, design system, homepage con contenuti placeholder, documentazione inizial
 - [ ] Aggiornare i dati racing prima della presentazione (verificare la data dell'incontro rispetto al 04/10)
 - [ ] Deploy di anteprima privato (es. Vercel) per condividere il link
 
+## Demo v0.3 — identità del team ✅
+- [x] Palette arancione/nero del team, logo ufficiale
+- [x] Sponsor reali con loghi dal sito del team
+- [x] Foto d'archivio del team al posto dei placeholder (ritratto di Andrea Zappa escluso)
+
 ## Demo v1 — dopo il primo incontro
 - Correzioni ai dati e conferme (stato `confirmed`)
 - Logo, foto reali (hero, piloti, team manager, garage), partner reali

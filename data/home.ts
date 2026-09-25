@@ -1,3 +1,4 @@
+import { TEAM_PHOTO_CREDIT } from "@/data/sources";
 import { team } from "@/data/team";
 import { mailto } from "@/lib/format";
 
@@ -49,11 +50,12 @@ export const home = {
     cta: { label: "Ask the team", href: mailto(team.contacts.general, "Race with us") },
     note: "Availability and prices on request.",
     image: {
-      src: "/images/services/race-with-us.svg",
-      alt: "Placeholder: Tecnica Moto Racing garage with bikes being prepared",
-      width: 2000,
-      height: 1400,
-      isPlaceholder: true,
+      src: "/images/services/mastergp-briefing.jpg",
+      alt: "Riders listening to a briefing during a MasterGP riding course",
+      width: 1024,
+      height: 768,
+      objectPosition: "center 40%",
+      credit: TEAM_PHOTO_CREDIT,
     },
   },
 
@@ -66,7 +68,7 @@ export const home = {
   partners: {
     eyebrow: "Partners",
     title: "Racing together.",
-    intro: "Sponsors and partners make every season possible. Official partner logos will be shown here.",
+    intro: "The companies that support Tecnica Moto Racing on track, season after season.",
     becomePartner: {
       title: "Partner with us",
       text: "Put your brand on track with an Italian racing team: bikes, riders, garage and paddock.",
@@ -85,11 +87,11 @@ export const home = {
     title: "Be part of the race.",
     // Decorative background: rendered with empty alt text.
     backgroundImage: {
-      src: "/images/cta/cta-background.svg",
+      src: "/images/cta/team-celebration.jpg",
       alt: "",
-      width: 2400,
-      height: 1350,
-      isPlaceholder: true,
+      width: 1024,
+      height: 768,
+      credit: TEAM_PHOTO_CREDIT,
     },
     cards: [
       {

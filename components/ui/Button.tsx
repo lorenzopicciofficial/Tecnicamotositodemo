@@ -23,8 +23,8 @@ const baseClass =
 
 const variantClass: Record<ButtonVariant, Record<ButtonTone, string>> = {
   primary: {
-    dark: "clip-corner bg-racing text-white hover:bg-racing-deep",
-    light: "clip-corner bg-racing text-white hover:bg-racing-deep",
+    dark: "clip-corner bg-racing text-ink hover:bg-bone",
+    light: "clip-corner bg-racing text-ink hover:bg-ink hover:text-bone",
   },
   secondary: {
     dark: "border border-bone/35 text-bone hover:border-bone hover:bg-bone hover:text-ink",
@@ -34,10 +34,10 @@ const variantClass: Record<ButtonVariant, Record<ButtonTone, string>> = {
     dark: "text-bone hover:text-white",
     light: "text-ink hover:text-racing-deep",
   },
-  /** For accent (racing red) backgrounds. */
+  /** For accent (team orange) backgrounds. */
   inverse: {
-    dark: "clip-corner bg-white text-racing-deep hover:bg-ink hover:text-white",
-    light: "clip-corner bg-white text-racing-deep hover:bg-ink hover:text-white",
+    dark: "clip-corner bg-ink text-bone hover:bg-white hover:text-ink",
+    light: "clip-corner bg-ink text-bone hover:bg-white hover:text-ink",
   },
 };
 

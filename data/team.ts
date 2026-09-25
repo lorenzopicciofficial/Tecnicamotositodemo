@@ -1,3 +1,4 @@
+import { TEAM_PHOTO_CREDIT } from "@/data/sources";
 import type { Team } from "@/lib/types";
 
 /**
@@ -9,6 +10,22 @@ export const team: Team = {
   shortName: "TMR",
   descriptor: "Italian motorcycle racing team",
   foundedYear: 2004,
+  // Official logo taken from the team's current website (low-res PNG): ask for the vector file.
+  // The light version is derived from it (dark strokes turned light, spark colours kept).
+  logo: {
+    light: {
+      src: "/images/brand/tecnica-moto-logo-light.png",
+      alt: "Tecnica Moto Racing Team",
+      width: 900,
+      height: 241,
+    },
+    dark: {
+      src: "/images/brand/tecnica-moto-logo.png",
+      alt: "Tecnica Moto Racing Team",
+      width: 900,
+      height: 241,
+    },
+  },
   intro: [
     "Tecnica Moto Racing has been racing since 2004 — first as Mototecnica Racing Team, then under the Tecnica Moto name.",
     "Over the years the team has competed across national trophies and championships, preparing bikes, supporting riders at the track and bringing new riders into racing.",
@@ -48,27 +65,30 @@ export const team: Team = {
     showFullAddress: false,
   },
   images: {
+    // Low resolution (1024 px): ask the team for the original files.
     hero: {
-      src: "/images/hero/hero-main.svg",
-      alt: "Placeholder: Tecnica Moto Racing bike on track",
-      width: 2400,
-      height: 1350,
-      objectPosition: "70% center",
-      isPlaceholder: true,
+      src: "/images/hero/hero-main.jpg",
+      alt: "Tecnica Moto Racing rider leaning an orange number 46 bike into a corner",
+      width: 1024,
+      height: 682,
+      objectPosition: "62% center",
+      credit: TEAM_PHOTO_CREDIT,
     },
     primary: {
-      src: "/images/team/team-garage.svg",
-      alt: "Placeholder: the Tecnica Moto Racing garage during a race weekend",
-      width: 1600,
-      height: 2000,
-      isPlaceholder: true,
+      src: "/images/team/team-garage.jpg",
+      alt: "Race bikes number 46 and 27 in the Tecnica Moto Racing garage",
+      width: 1024,
+      height: 683,
+      objectPosition: "28% center",
+      credit: TEAM_PHOTO_CREDIT,
     },
     secondary: {
-      src: "/images/team/team-detail.svg",
-      alt: "Placeholder: brake disc and caliper detail",
-      width: 1600,
-      height: 1200,
-      isPlaceholder: true,
+      src: "/images/team/team-detail.jpg",
+      alt: "Tail section of a race bike with Kit3 and Tecnica Moto Racing branding",
+      width: 1024,
+      height: 684,
+      objectPosition: "center 30%",
+      credit: TEAM_PHOTO_CREDIT,
     },
   },
   contacts: {

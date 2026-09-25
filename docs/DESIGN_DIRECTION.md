@@ -8,7 +8,8 @@
 
 - Fotografia racing grande e autentica (quando disponibile).
 - Tipografia condensed forte; numeri di gara e posizioni come elementi grafici.
-- Rosso usato con controllo (< 5% della superficie): posizioni, prossimo round, CTA.
+- Arancione del team usato con controllo (< 5% della superficie): posizioni, prossimo round, CTA. Su fondo arancione il testo è **nero** (il bianco non raggiunge il contrasto AA); l'arancione su fondo scuro ha contrasto ~7:1.
+- Logo ufficiale del team nell'header e nel footer (versione chiara derivata dall'originale nero).
 - Tricolore solo come micro-dettaglio.
 - Movimento sottile: ingressi on-scroll, zoom lento dell'hero, hover discreti.
 
@@ -26,7 +27,9 @@ Da evitare: cyberpunk, neon, glassmorphism eccessivo, telemetria finta, statisti
 | Eyebrow numerati "01 — …" | Etichette significative (The team, 2026 season…) |
 | Social con link "#" | Nascosti finché non verificati |
 
-Punti di forza mantenuti: palette, tipografia, sezione news chiara, mosaico gallery, fascia partner rossa.
+Iterazione v0.3: palette arancio/nero del team, logo ufficiale, sponsor reali su tessere bianche ("parete sponsor").
+
+Punti di forza mantenuti: palette, tipografia, sezione news chiara, mosaico gallery, fascia partner (ora arancione).
 
 ## Colori
 
@@ -35,7 +38,7 @@ Punti di forza mantenuti: palette, tipografia, sezione news chiara, mosaico gall
 | `ink` / `carbon` / `graphite` | `#0B0B0C` / `#121316` / `#1C1E22` | Fondi e superfici |
 | `line` | `#2A2D33` | Bordi |
 | `steel` / `mist` / `bone` | `#8B9099` / `#C9CCD1` / `#F3F1EC` | Testo secondario, terziario, primario |
-| `racing` / `racing-deep` | `#E3161B` / `#A80F14` | Accento |
+| `racing` / `racing-deep` | `#FA6800` / `#B84C00` | Accento: **arancione Tecnica Moto** (dal sito e dal logo attuali) |
 | `flag-*` | tricolore | Micro-dettagli |
 
 ## Typography

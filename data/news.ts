@@ -1,8 +1,10 @@
+import { TEAM_PHOTO_CREDIT } from "@/data/sources";
 import type { NewsArticle } from "@/lib/types";
 
 /**
  * DEMO ARTICLES — headlines refer to real 2026 results, but the articles themselves
- * do not exist yet: copy, dates and images must come from the team.
+ * do not exist yet: copy and dates must come from the team. Images are archive photos
+ * from the team's website and do not depict the races mentioned.
  */
 export const news: NewsArticle[] = [
   {
@@ -15,11 +17,11 @@ export const news: NewsArticle[] = [
     publishedAt: null,
     relatedRaceId: "suzuki-2026-misano",
     image: {
-      src: "/images/news/news-01.svg",
-      alt: "Placeholder: race track at sunset",
-      width: 1200,
-      height: 800,
-      isPlaceholder: true,
+      src: "/images/news/news-on-track-46.jpg",
+      alt: "Orange and white number 46 bike at speed on track",
+      width: 1024,
+      height: 682,
+      credit: TEAM_PHOTO_CREDIT,
     },
     href: "#",
     verification: "placeholder",
@@ -33,11 +35,11 @@ export const news: NewsArticle[] = [
     publishedAt: null,
     relatedRaceId: "aprilia-2026-r1",
     image: {
-      src: "/images/news/news-02.svg",
-      alt: "Placeholder: the team garage",
-      width: 1200,
-      height: 800,
-      isPlaceholder: true,
+      src: "/images/news/news-rider-leaning.jpg",
+      alt: "Rider leaning a green and black bike through a corner",
+      width: 658,
+      height: 658,
+      credit: TEAM_PHOTO_CREDIT,
     },
     href: "#",
     verification: "placeholder",
@@ -51,11 +53,11 @@ export const news: NewsArticle[] = [
     publishedAt: null,
     relatedRaceId: "aprilia-2026-r5",
     image: {
-      src: "/images/news/news-03.svg",
-      alt: "Placeholder: brake disc detail",
-      width: 1200,
-      height: 800,
-      isPlaceholder: true,
+      src: "/images/news/news-on-track.jpg",
+      alt: "Rider on a blue bike accelerating out of a corner",
+      width: 1024,
+      height: 682,
+      credit: TEAM_PHOTO_CREDIT,
     },
     href: "#",
     verification: "placeholder",

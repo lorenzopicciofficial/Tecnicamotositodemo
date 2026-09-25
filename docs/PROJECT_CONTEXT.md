@@ -47,7 +47,7 @@ Dettaglio e fonti in [CONTENT_SOURCES.md](./CONTENT_SOURCES.md).
 
 - **Nessun fatto inventato**. Ogni dato ha uno stato: `confirmed`, `public-source` o `placeholder`.
 - Contenuti centralizzati in `data/`; nessuna data o risultato scritto direttamente nei componenti.
-- Nessuna immagine editoriale di terzi copiata nel repository: solo placeholder locali finché il team non fornisce materiale.
+- Foto: solo materiale pubblicato dal team sul proprio sito (repository privato, sito `noindex`). Nessuna immagine editoriale di terzi. Prima di una pubblicazione servono autorizzazione e file originali.
 - Nessuna dipendenza aggiuntiva, nessun backend o CMS in questa fase.
 - Contatti personali (telefoni) mai pubblicati.
 

@@ -34,3 +34,9 @@ export const sources = {
 } satisfies Record<string, Source>;
 
 export type SourceId = keyof typeof sources;
+
+/**
+ * Photos taken from the team's current website. Rights belong to the team or its
+ * photographers: fine for a private demo, to be cleared before any public release.
+ */
+export const TEAM_PHOTO_CREDIT = "Tecnica Moto Racing (tecnicamotoracing.it)";

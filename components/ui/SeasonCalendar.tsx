@@ -39,7 +39,7 @@ export function SeasonCalendar({ title, events, nextEventId, className }: Season
                 {event.circuit.name}
               </span>
               {isNext ? (
-                <span className="bg-racing px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white">
+                <span className="bg-racing px-2.5 py-1 font-mono text-[0.62rem] uppercase tracking-[0.18em] text-ink">
                   {site.labels.next}
                 </span>
               ) : (

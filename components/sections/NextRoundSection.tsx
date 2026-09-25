@@ -41,7 +41,7 @@ export function NextRoundSection({ event, calendar }: NextRoundSectionProps) {
           <Eyebrow className="text-steel">{copy.eyebrow}</Eyebrow>
           <p className="mt-6 flex flex-wrap items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.22em] text-racing">
             {championship?.name ?? site.labels.tbc}
-            {event.label && <span className="bg-racing px-2.5 py-1 text-white">{event.label}</span>}
+            {event.label && <span className="bg-racing px-2.5 py-1 text-ink">{event.label}</span>}
           </p>
           <h2 id="next-round-title" className="mt-5 font-display text-display-2xl font-extrabold uppercase text-bone">
             <span className="sr-only">{copy.eyebrow}: </span>

@@ -71,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-dvh">
         <a
           href="#main"
-          className="sr-only z-[60] bg-racing px-5 py-3 font-display font-semibold uppercase tracking-[0.16em] text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          className="sr-only z-[60] bg-racing px-5 py-3 font-display font-semibold uppercase tracking-[0.16em] text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
         >
           {site.labels.skipToContent}
         </a>

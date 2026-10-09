@@ -18,6 +18,7 @@ export const home = {
   team: {
     eyebrow: "The team",
     title: "From 2004 to the 2026 grid.",
+    titleHighlights: ["2004", "2026"],
     managerEyebrow: "Team manager",
   },
 

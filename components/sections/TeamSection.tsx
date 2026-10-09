@@ -22,7 +22,7 @@ export function TeamSection({ team, people }: TeamSectionProps) {
         {/* Mobile order: heading → images → text. Desktop: text column left, images right. */}
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-0">
           <Reveal className="lg:col-span-5 lg:col-start-1 lg:row-start-1">
-            <SectionHeading id="team-title" eyebrow={copy.eyebrow} title={copy.title} />
+            <SectionHeading id="team-title" eyebrow={copy.eyebrow} title={copy.title} highlights={copy.titleHighlights} />
           </Reveal>
 
           <div className="relative pb-16 lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1 lg:pb-24">
@@ -95,7 +95,7 @@ export function TeamSection({ team, people }: TeamSectionProps) {
               <div className="self-center lg:col-span-7 lg:self-end lg:pt-10">
                 <Eyebrow className="text-steel">{copy.managerEyebrow}</Eyebrow>
                 <h3 className="mt-4 font-display text-display-lg font-extrabold uppercase text-bone">
-                  {manager.firstName} <span className="text-outline italic">{manager.lastName}</span>
+                  {manager.firstName} {manager.lastName}
                 </h3>
                 <ul className="mt-5 hidden flex-wrap gap-2 sm:flex">
                   {manager.highlights.map((highlight) => (

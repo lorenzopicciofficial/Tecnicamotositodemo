@@ -6,6 +6,8 @@ type SectionHeadingProps = {
   eyebrow: string;
   title: string;
   intro?: string;
+  /** Words of the title shown in the accent colour (e.g. years). */
+  highlights?: readonly string[];
   /** Rendered on the right on desktop, below the intro on mobile. */
   action?: ReactNode;
   tone?: "dark" | "light";
@@ -13,7 +15,32 @@ type SectionHeadingProps = {
   className?: string;
 };
 
-export function SectionHeading({ eyebrow, title, intro, action, tone = "dark", id, className }: SectionHeadingProps) {
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+function renderTitle(title: string, highlights: readonly string[], accentClass: string): ReactNode {
+  if (highlights.length === 0) return title;
+  const pattern = new RegExp(`(${highlights.map(escapeRegExp).join("|")})`, "g");
+  return title.split(pattern).map((part, index) =>
+    highlights.includes(part) ? (
+      <span key={index} className={accentClass}>
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  intro,
+  highlights = [],
+  action,
+  tone = "dark",
+  id,
+  className,
+}: SectionHeadingProps) {
   const isLight = tone === "light";
 
   return (
@@ -27,7 +54,7 @@ export function SectionHeading({ eyebrow, title, intro, action, tone = "dark", i
             isLight ? "text-ink" : "text-bone",
           )}
         >
-          {title}
+          {renderTitle(title, highlights, isLight ? "text-racing-deep" : "text-racing")}
         </h2>
         {intro && (
           <p className={cn("mt-6 max-w-xl text-base leading-relaxed md:text-lg", isLight ? "text-ink/70" : "text-steel")}>

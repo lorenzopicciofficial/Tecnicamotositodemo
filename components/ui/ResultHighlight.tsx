@@ -51,11 +51,11 @@ export function ResultHighlight({ event, variant = "feature", className }: Resul
         {podium.map((result) => (
           <li
             key={`${result.riderId}-${result.session ?? "race"}`}
-            className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-5 border-b border-bone/15 py-4 md:gap-x-8"
+            className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 border-b border-bone/15 py-4 md:gap-x-8"
           >
             <span
               className={cn(
-                "font-display font-extrabold italic leading-none text-racing",
+                "min-w-[1em] font-display font-extrabold italic leading-none text-racing",
                 isFeature ? "text-display-lg" : "text-display-md",
               )}
             >

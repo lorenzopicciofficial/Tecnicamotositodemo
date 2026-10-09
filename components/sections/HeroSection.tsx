@@ -56,16 +56,23 @@ export function HeroSection({ team, nextRound, highlight }: HeroSectionProps) {
         </div>
 
         <h1 id="hero-title" className="mt-6 font-display text-display-2xl font-extrabold uppercase text-bone">
-          {copy.titleLines.map((line, index) => (
-            <span key={line} className="block overflow-hidden pb-[0.05em]">
-              <span
-                className={cn("block animate-rise", index === copy.titleLines.length - 1 && "text-outline italic")}
-                style={delay(200 + index * 140)}
-              >
-                {line}
+          {copy.titleLines.map((line, index) => {
+            const isHighlighted = index === copy.titleLines.length - 1;
+            return (
+              <span key={line} className={cn("block overflow-hidden pb-[0.05em]", isHighlighted && "mt-[0.06em]")}>
+                <span className="block animate-rise" style={delay(200 + index * 140)}>
+                  {isHighlighted ? (
+                    // Marker-style highlight: background hugs the text like a selection.
+                    <span className="bg-racing px-[0.08em] text-[calc(1em-5pt)] text-ink [box-decoration-break:clone]">
+                      {line}
+                    </span>
+                  ) : (
+                    line
+                  )}
+                </span>
               </span>
-            </span>
-          ))}
+            );
+          })}
         </h1>
 
         <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-12 lg:items-end">

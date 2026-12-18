@@ -5,6 +5,7 @@ import { getTeam } from "@/lib/content";
 export const alt = site.seo.ogImageAlt;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
 // Colors mirror the design tokens in app/globals.css (CSS variables are not available here).
 const colors = {
